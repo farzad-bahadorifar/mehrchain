@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>MehrChain — Small Acts. Big Changes.</title>
     <meta name="description" content="A quiet companion for daily habits. Show up, grow for yourself, and draw strength from the silent support of those who care when your battery is low.">
-    <meta name="theme-color" content="#062628" id="metaThemeColor">
+    <meta name="theme-color" content="#f1f5f4" id="metaThemeColor">
 
     <link rel="icon" type="image/png" href="./app/favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -110,6 +110,14 @@
         body.theme-dark .btn-primary:hover {
             background: #5eead4;
         }
+        body.theme-dark .theme-toggle-btn {
+            background: rgba(12, 61, 64, 0.45);
+            border-color: rgba(20, 184, 166, 0.3);
+            color: #f1f5f9;
+        }
+        body.theme-dark .theme-toggle-btn:hover {
+            background: rgba(15, 118, 110, 0.45);
+        }
 
         /* LIGHT THEME (Soft Muted Sage-Pearl — Zero Eye Strain) */
         body.theme-light {
@@ -168,6 +176,14 @@
         body.theme-light .btn-primary:hover {
             background: #0f766e;
         }
+        body.theme-light .theme-toggle-btn {
+            background: rgba(255, 255, 255, 0.78);
+            border-color: rgba(15, 118, 110, 0.22);
+            color: #0f2b2d;
+        }
+        body.theme-light .theme-toggle-btn:hover {
+            background: rgba(255, 255, 255, 0.96);
+        }
 
         /* Mascot styling with warm belly glow */
         .mero-wrapper {
@@ -223,7 +239,7 @@
     </style>
 </head>
 
-<body class="theme-dark aurora-canvas min-h-screen">
+<body class="theme-light aurora-canvas min-h-screen">
 
     <!-- Top Navigation Toolbar -->
     <header class="sticky top-0 z-50 backdrop-blur-xl nav-bar transition-colors">
@@ -239,9 +255,9 @@
             <!-- Controls: Theme Toggle & Actions -->
             <div class="flex items-center gap-2.5 sm:gap-3.5">
                 <!-- Theme Toggle Button -->
-                <button id="themeToggleBtn" onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg border border-teal-500/30 bg-teal-900/40 hover:bg-teal-800/40 text-xs font-semibold flex items-center gap-1.5 transition-all" title="Toggle Soft Light / Dark Aurora theme">
-                    <i id="themeIcon" data-lucide="sun" class="w-3.5 h-3.5 text-amber-300"></i>
-                    <span id="themeLabel" class="text-xs">Light Mode</span>
+                <button id="themeToggleBtn" onclick="toggleTheme()" class="theme-toggle-btn px-3 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all" title="Toggle Soft Light / Dark Aurora theme">
+                    <i id="themeIcon" data-lucide="moon" class="w-3.5 h-3.5 text-teal-700"></i>
+                    <span id="themeLabel" class="text-xs">Dark Mode</span>
                 </button>
 
                 <a href="https://github.com/farzad-bahadorifar/mehrchain" target="_blank" class="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-muted hover:opacity-100 transition-opacity">
@@ -324,7 +340,7 @@
                                     
                                     <!-- Partner Avatar & Identity (No @ prefix per T47) -->
                                     <div class="flex items-start gap-3 min-w-0">
-                                        <div class="w-9 h-9 rounded-full bg-teal-500/15 text-teal-400 font-bold flex items-center justify-center shrink-0 text-sm">
+                                        <div class="w-9 h-9 rounded-full bg-teal-500/15 heading-accent font-bold flex items-center justify-center shrink-0 text-sm">
                                             M
                                         </div>
                                         <div class="min-w-0">
@@ -607,8 +623,8 @@
 
     <!-- Interactive Scripts -->
     <script>
-        // 1. Theme Switcher (Dark / Soft Sage-Pearl Light)
-        let currentTheme = 'dark';
+        // 1. Theme Switcher (Soft Sage-Pearl Light default / Dark Aurora)
+        let currentTheme = 'light';
         function toggleTheme() {
             currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
             const body = document.body;
@@ -620,14 +636,14 @@
                 body.classList.remove('theme-dark');
                 body.classList.add('theme-light');
                 icon.setAttribute('data-lucide', 'moon');
-                icon.className = "w-3.5 h-3.5 text-teal-700";
+                icon.setAttribute('class', 'w-3.5 h-3.5 text-teal-700');
                 label.textContent = "Dark Mode";
                 if (metaTheme) metaTheme.setAttribute('content', '#f1f5f4');
             } else {
                 body.classList.remove('theme-light');
                 body.classList.add('theme-dark');
                 icon.setAttribute('data-lucide', 'sun');
-                icon.className = "w-3.5 h-3.5 text-amber-300";
+                icon.setAttribute('class', 'w-3.5 h-3.5 text-amber-300');
                 label.textContent = "Light Mode";
                 if (metaTheme) metaTheme.setAttribute('content', '#062628');
             }
@@ -642,7 +658,7 @@
             const btn = document.getElementById('chainHeartBtn');
 
             if (isHeartFilled) {
-                icon.className = "w-5 h-5 text-rose-500 fill-rose-500 transform scale-110 transition-all";
+                icon.setAttribute('class', 'w-5 h-5 text-rose-500 fill-rose-500 transform scale-110 transition-all');
                 btn.classList.add('bg-rose-500/10');
 
                 if (typeof confetti === 'function') {
@@ -654,7 +670,7 @@
                     });
                 }
             } else {
-                icon.className = "w-5 h-5 text-muted transition-colors";
+                icon.setAttribute('class', 'w-5 h-5 text-muted transition-colors');
                 btn.classList.remove('bg-rose-500/10');
             }
             lucide.createIcons();
