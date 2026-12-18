@@ -7,6 +7,28 @@ row is one independently verifiable outcome. Its card defines inputs, scope,
 starting files, steps, acceptance and verification. Do not add vague umbrellas
 such as "improve UI", "finish authentication" or "test everything".
 
+## December 18 intake — stabilization and v1.1
+
+The technical backlog and December 18 launch notes describe targets, not release
+promises. Each card names its external TASK reference. Use the registry for
+current status and GitHub for discussion. Reuse T29, T30 and T56 for device and
+account checks. Never attach credentials, production records or raw session logs.
+
+- **T74–T82:** Diagnose signed login before scoping a repair. Keep APK promotion
+  paused until T82 passes. T77 must establish honest failure behavior. If a
+  check fails, link a focused fix and repeat the check before clearing the gate.
+  T79–T81 cover continuity planning, restore proof and rehearsal. The reported
+  May 2027 limit needs confirmation. Production cutover requires separate scope.
+- **T83–T88:** Start after signed login, honest check-ins and reminders, safe
+  errors, isolated restore and the two-account CI loop pass. Record owner decisions
+  about calendar boundaries, permanent colors, relationship consent and weekly
+  eligibility before implementing affected changes. Require an approved wireframe
+  and a separate implementation card for each UI change.
+- **T89–T90:** Web delivery and Android delivery verification are independent.
+  An immediate notification or a permission grant does not establish delivery.
+- **Later targets:** Resting Chains, weekly rhythm and full Memories remain
+  outside v1.1. D-013 is a candidate only. T35–T40 do not certify shipment.
+
 ## Read first: known facts and why this path was chosen
 
 Read [decision memory](roadmap/context.md), [workflow](roadmap/workflow.md) and
@@ -140,7 +162,24 @@ English; see [contributing](../CONTRIBUTING.md).
 | [T29](roadmap/tasks/T29.md) | Identify why the deployed username route fails | analysis | Blocked | P1 |
 | [T30](roadmap/tasks/T30.md) | Check Profile V2 on Android Chrome and installed PWA | verification | Blocked | P1 |
 | [T56](roadmap/tasks/T56.md) | Verify cold-start Welcome styling on installed Android PWA | verification | Blocked | P1 |
+| [T74](roadmap/tasks/T74.md) | Isolate the signed Android 1.0.0 sign-in failure | analysis | Blocked | P0 |
+| [T75](roadmap/tasks/T75.md) | Return a safe response for unexpected API errors | bug | Ready | P0 |
+| [T76](roadmap/tasks/T76.md) | Stop reporting unscheduled web reminders as successful | bug | Ready | P0 |
+| [T77](roadmap/tasks/T77.md) | Keep unconfirmed check-ins out of confirmed progress | verification | Ready | P1 |
+| [T78](roadmap/tasks/T78.md) | Exercise the two-account Chain loop in CI | implementation | Ready | P1 |
+| [T79](roadmap/tasks/T79.md) | Document a repeatable backend exit and rollback procedure | analysis | Ready | P0 |
+| [T80](roadmap/tasks/T80.md) | Prove recovery from a PostgreSQL backup in isolation | verification | Blocked | P0 |
+| [T81](roadmap/tasks/T81.md) | Rehearse the replacement API host and rollback | verification | Blocked | P0 |
+| [T82](roadmap/tasks/T82.md) | Verify signed APK sign-in and cold relaunch on device | verification | Blocked | P0 |
+| [T83](roadmap/tasks/T83.md) | Review same-day heart retraction in Show Up | analysis | Blocked | P1 |
+| [T84](roadmap/tasks/T84.md) | Define the same-day check-in reversal contract | analysis | Blocked | P1 |
+| [T85](roadmap/tasks/T85.md) | Decide eligibility for logging the previous calendar day | analysis | Blocked | P1 |
+| [T86](roadmap/tasks/T86.md) | Specify the daily reminder delivery contract | analysis | Blocked | P1 |
+| [T87](roadmap/tasks/T87.md) | Isolate the dark-mode Share button contrast defect | analysis | Blocked | P2 |
+| [T88](roadmap/tasks/T88.md) | Review a themed habit picker for both invitation paths | analysis | Blocked | P2 |
+| [T89](roadmap/tasks/T89.md) | Deliver an opted-in daily web reminder with the app closed | implementation | Blocked | P1 |
+| [T90](roadmap/tasks/T90.md) | Verify Android daily reminders while the app is closed | verification | Blocked | P1 |
 
-Updated: 2026-12-18, Asia/Tehran. Next ID: T74.
+Updated: 2026-12-18, Asia/Tehran. Next ID: T91.
 
 This table is generated; [tasks.json](roadmap/tasks.json) owns task status.

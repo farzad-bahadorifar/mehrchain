@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updated": "2026-12-18",
-  "lastId": 73,
+  "lastId": 90,
   "tasks": [
     {
       "id": "T20",
@@ -5461,6 +5461,1146 @@
           "evidence": "docs/roadmap/evidence/2026-11-19-android-1.0.0.md"
         }
       ]
+    },
+    {
+      "title": "Isolate the signed Android 1.0.0 sign-in failure",
+      "type": "analysis",
+      "area": "android-auth",
+      "priority": "P0",
+      "goal": "Reproduce the November 30 report on the signed build and identify the first failing layer.",
+      "scope": [
+        "TASK-BUG-01 / v1.0.1 stabilization — android auth"
+      ],
+      "outOfScope": [
+        "Speculative CORS changes, token migration or repairs"
+      ],
+      "inputs": [
+        "capacitor.config.ts",
+        "apps/mehrchain-frontend/src/app/core/services/auth.service.ts",
+        "docs/roadmap/evidence/2026-11-19-android-1.0.0.md"
+      ],
+      "contextRefs": [
+        "D-006",
+        "D-007"
+      ],
+      "steps": [
+        "Compare Chrome and APK with the same test identity and network. Record login method, WebView version, artifact hash and origin.",
+        "Trace preflight, sign-in, profile and cold relaunch with redacted status codes."
+      ],
+      "acceptance": [
+        {
+          "id": "A1",
+          "text": "A sanitized comparison distinguishes transport, response, persistence and restore. Name the smallest evidence-backed repair or record the unresolved blocker.",
+          "state": "pending"
+        },
+        {
+          "id": "A2",
+          "text": "Attach sanitized android auth evidence from the verification below, including the tested revision and any remaining limitations.",
+          "state": "pending"
+        }
+      ],
+      "verify": [
+        "Repeat on a physical phone using a disposable account. A passing OPTIONS alone cannot close this card."
+      ],
+      "dependsOn": [
+        "T70",
+        "T71",
+        "T72",
+        "T73"
+      ],
+      "issue": "https://github.com/farzad-bahadorifar/mehrchain/issues/114",
+      "id": "T74",
+      "status": "Blocked",
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-18",
+          "event": "Ready",
+          "evidence": "Explicit task definition supplied."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Blocked",
+          "evidence": "Requires a named Android device, signed artifact and authorized test account."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Issue linked",
+          "evidence": "https://github.com/farzad-bahadorifar/mehrchain/issues/114"
+        }
+      ],
+      "blockedReason": "Requires a named Android device, signed artifact and authorized test account."
+    },
+    {
+      "title": "Return a safe response for unexpected API errors",
+      "type": "bug",
+      "area": "api-errors",
+      "priority": "P0",
+      "goal": "Replace raw unknown Error messages in 500 responses with a stable public message.",
+      "scope": [
+        "TASK-SEC-01 / v1.0.1 stabilization — api errors"
+      ],
+      "outOfScope": [
+        "Changing authentication or throttling policies"
+      ],
+      "inputs": [
+        "apps/mehrchain-backend/src/app/common/filters/all-exceptions.filter.ts"
+      ],
+      "contextRefs": [
+        "D-006"
+      ],
+      "steps": [
+        "Trigger an unexpected exception containing a unique synthetic marker.",
+        "Keep diagnostic details server-side and preserve intentional HTTP responses."
+      ],
+      "acceptance": [
+        {
+          "id": "A1",
+          "text": "No internal marker or stack in JSON. Validation responses and the 429 Retry-After header remain intact.",
+          "state": "pending"
+        },
+        {
+          "id": "A2",
+          "text": "Attach sanitized api errors evidence from the verification below, including the tested revision and any remaining limitations.",
+          "state": "pending"
+        }
+      ],
+      "verify": [
+        "Run npx nx test mehrchain-backend with regression cases for unknown errors, 400 and 429."
+      ],
+      "dependsOn": [],
+      "issue": "https://github.com/farzad-bahadorifar/mehrchain/issues/115",
+      "id": "T75",
+      "status": "Ready",
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-18",
+          "event": "Ready",
+          "evidence": "Explicit task definition supplied."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Issue linked",
+          "evidence": "https://github.com/farzad-bahadorifar/mehrchain/issues/115"
+        }
+      ]
+    },
+    {
+      "title": "Stop reporting unscheduled web reminders as successful",
+      "type": "bug",
+      "area": "web-reminders",
+      "priority": "P0",
+      "goal": "A granted browser permission alone must never produce a successful daily schedule result.",
+      "scope": [
+        "TASK-UX-02B-1 / v1.0.1 stabilization — web reminders"
+      ],
+      "outOfScope": [
+        "Push delivery and new UI layouts"
+      ],
+      "inputs": [
+        "apps/mehrchain-frontend/src/app/core/services/notification.service.ts",
+        "apps/mehrchain-frontend/src/app/features/dashboard/dashboard.ts",
+        "apps/mehrchain-frontend/src/app/features/onboarding/onboarding.ts"
+      ],
+      "contextRefs": [
+        "D-011",
+        "D-006"
+      ],
+      "steps": [
+        "Exercise the non-native branch with granted and denied permission.",
+        "Distinguish unavailable scheduling from denial and inspect both callers for false confirmation."
+      ],
+      "acceptance": [
+        {
+          "id": "A1",
+          "text": "No success signal for either web case. Native success still requires the scheduling call to resolve.",
+          "state": "pending"
+        },
+        {
+          "id": "A2",
+          "text": "Attach sanitized web reminders evidence from the verification below, including the tested revision and any remaining limitations.",
+          "state": "pending"
+        }
+      ],
+      "verify": [
+        "Run npx nx test mehrchain-frontend with browser and native adapters including native rejection."
+      ],
+      "dependsOn": [
+        "T41"
+      ],
+      "issue": "https://github.com/farzad-bahadorifar/mehrchain/issues/116",
+      "id": "T76",
+      "status": "Ready",
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-18",
+          "event": "Ready",
+          "evidence": "Explicit task definition supplied."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Issue linked",
+          "evidence": "https://github.com/farzad-bahadorifar/mehrchain/issues/116"
+        }
+      ]
+    },
+    {
+      "title": "Keep unconfirmed check-ins out of confirmed progress",
+      "type": "verification",
+      "area": "habit-sync",
+      "priority": "P1",
+      "goal": "Prove the account flow handles rejected and lost responses without phantom or duplicate completions.",
+      "scope": [
+        "TASK-REL-01 / v1.0.1 stabilization — habit sync"
+      ],
+      "outOfScope": [
+        "A durable offline queue or automatic date correction"
+      ],
+      "inputs": [
+        "apps/mehrchain-frontend/src/app/core/store/commitment.store.ts",
+        "apps/mehrchain-backend/src/app/commitments/commitments.service.ts"
+      ],
+      "contextRefs": [
+        "D-007",
+        "D-008",
+        "D-009"
+      ],
+      "steps": [
+        "Exercise offline rejection, server failure and a response lost after commit using disposable habits.",
+        "Compare displayed state, refreshed day key, streak and partner card after reconnect and retry."
+      ],
+      "acceptance": [
+        {
+          "id": "A1",
+          "text": "Rejection shows no success. After refresh the committed case shows one log and one eligible card. Record any failure for a separate fix.",
+          "state": "pending"
+        },
+        {
+          "id": "A2",
+          "text": "Attach sanitized habit sync evidence from the verification below, including the tested revision and any remaining limitations.",
+          "state": "pending"
+        }
+      ],
+      "verify": [
+        "Repeat a double tap and a midnight reconnect. Attach sanitized before and after counts and flag any wrong-day write."
+      ],
+      "dependsOn": [],
+      "issue": "https://github.com/farzad-bahadorifar/mehrchain/issues/117",
+      "id": "T77",
+      "status": "Ready",
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-18",
+          "event": "Ready",
+          "evidence": "Explicit task definition supplied."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Issue linked",
+          "evidence": "https://github.com/farzad-bahadorifar/mehrchain/issues/117"
+        }
+      ]
+    },
+    {
+      "title": "Exercise the two-account Chain loop in CI",
+      "type": "implementation",
+      "area": "chain-e2e",
+      "priority": "P1",
+      "goal": "A clean CI job verifies persistence of a supported completion between two separate accounts.",
+      "scope": [
+        "TASK-TEST-01 / v1.0.1 stabilization — chain e2e"
+      ],
+      "outOfScope": [
+        "Production data or replacing device acceptance"
+      ],
+      "inputs": [
+        ".github/workflows/ci.yml",
+        "apps/mehrchain-backend-e2e/src/mehrchain-backend/mehrchain-backend.spec.ts",
+        "apps/mehrchain-backend/src/app/chain/chain.service.ts"
+      ],
+      "contextRefs": [
+        "D-006",
+        "D-008"
+      ],
+      "steps": [
+        "Seed disposable accounts on an isolated migrated database and sign in separately.",
+        "Create habits, invite, accept, complete, send a heart and reload both sessions."
+      ],
+      "acceptance": [
+        {
+          "id": "A1",
+          "text": "No card before completion. One card and one received heart survive reload and replay. A missing assertion fails CI.",
+          "state": "pending"
+        },
+        {
+          "id": "A2",
+          "text": "Attach sanitized chain e2e evidence from the verification below, including the tested revision and any remaining limitations.",
+          "state": "pending"
+        }
+      ],
+      "verify": [
+        "Run the integration job twice from clean fixtures and retain sanitized CI results."
+      ],
+      "dependsOn": [
+        "T61",
+        "T62",
+        "T63"
+      ],
+      "issue": "https://github.com/farzad-bahadorifar/mehrchain/issues/118",
+      "id": "T78",
+      "status": "Ready",
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-18",
+          "event": "Ready",
+          "evidence": "Explicit task definition supplied."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Issue linked",
+          "evidence": "https://github.com/farzad-bahadorifar/mehrchain/issues/118"
+        }
+      ]
+    },
+    {
+      "title": "Document a repeatable backend exit and rollback procedure",
+      "type": "analysis",
+      "area": "hosting",
+      "priority": "P0",
+      "goal": "Produce a deployment checklist keeping the Pages API stable when replacing Deplexo.",
+      "scope": [
+        "TASK-INFRA-01 / v1.0.1 stabilization — hosting"
+      ],
+      "outOfScope": [
+        "Changing provider settings or production routing"
+      ],
+      "inputs": [
+        "docs/production_deployment.md",
+        "docs/roadmap/evidence/2026-11-19-t72-hosting-rehearsal.md",
+        "Dockerfile"
+      ],
+      "contextRefs": [
+        "D-006",
+        "D-002"
+      ],
+      "steps": [
+        "Record how to verify the estimated May 2027 limit and target a March rehearsal. List variable names only.",
+        "Document image build, reviewed release migrations, proxy identity, health checks, abort thresholds and rollback."
+      ],
+      "acceptance": [
+        {
+          "id": "A1",
+          "text": "The checklist separates compute rollback from database recovery and keeps the D-002 sender prerequisite independent.",
+          "state": "pending"
+        },
+        {
+          "id": "A2",
+          "text": "Attach sanitized hosting evidence from the verification below, including the tested revision and any remaining limitations.",
+          "state": "pending"
+        }
+      ],
+      "verify": [
+        "Walk through the runbook against T72 evidence and identify each external prerequisite and fallback."
+      ],
+      "dependsOn": [
+        "T67",
+        "T72"
+      ],
+      "issue": "https://github.com/farzad-bahadorifar/mehrchain/issues/119",
+      "id": "T79",
+      "status": "Ready",
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-18",
+          "event": "Ready",
+          "evidence": "Explicit task definition supplied."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Issue linked",
+          "evidence": "https://github.com/farzad-bahadorifar/mehrchain/issues/119"
+        }
+      ]
+    },
+    {
+      "title": "Prove recovery from a PostgreSQL backup in isolation",
+      "type": "verification",
+      "area": "database",
+      "priority": "P0",
+      "goal": "Demonstrate recoverability of a protected production backup without writing to production.",
+      "scope": [
+        "TASK-INFRA-01 / v1.0.1 stabilization — database"
+      ],
+      "outOfScope": [
+        "Publishing dumps or credentials"
+      ],
+      "inputs": [
+        "docs/production_deployment.md",
+        "scripts/release-migrate.cjs",
+        "apps/mehrchain-backend/prisma/schema.prisma"
+      ],
+      "contextRefs": [
+        "D-006"
+      ],
+      "steps": [
+        "Confirm authorized encrypted backup access and an isolated restore target with outbound delivery disabled.",
+        "Restore, check migration history and compare aggregate counts and relationship integrity. Measure elapsed recovery time."
+      ],
+      "acceptance": [
+        {
+          "id": "A1",
+          "text": "Redacted evidence includes snapshot age, recovery time, validated counts, synthetic account check and cleanup.",
+          "state": "pending"
+        },
+        {
+          "id": "A2",
+          "text": "Attach sanitized database evidence from the verification below, including the tested revision and any remaining limitations.",
+          "state": "pending"
+        }
+      ],
+      "verify": [
+        "Repeat the restore checklist on a clean target. Confirm no writes reached production and no records entered Git."
+      ],
+      "dependsOn": [
+        "T67"
+      ],
+      "issue": "https://github.com/farzad-bahadorifar/mehrchain/issues/120",
+      "id": "T80",
+      "status": "Blocked",
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-18",
+          "event": "Ready",
+          "evidence": "Explicit task definition supplied."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Blocked",
+          "evidence": "Requires an authorized backup and isolated restore environment."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Issue linked",
+          "evidence": "https://github.com/farzad-bahadorifar/mehrchain/issues/120"
+        }
+      ],
+      "blockedReason": "Requires an authorized backup and isolated restore environment."
+    },
+    {
+      "title": "Rehearse the replacement API host and rollback",
+      "type": "verification",
+      "area": "hosting",
+      "priority": "P0",
+      "goal": "Verify a staging host switch and reversal behind a stable staging API URL.",
+      "scope": [
+        "TASK-INFRA-01 / v1.0.1 stabilization — hosting"
+      ],
+      "outOfScope": [
+        "Production cutover"
+      ],
+      "inputs": [
+        "docs/production_deployment.md",
+        "apps/mehrchain-frontend/functions/api/[[path]].js"
+      ],
+      "contextRefs": [
+        "D-006",
+        "D-007"
+      ],
+      "steps": [
+        "Deploy the documented revision to an approved staging host with disposable data.",
+        "Switch staging ingress, verify client isolation, then revert to the prior deployment."
+      ],
+      "acceptance": [
+        {
+          "id": "A1",
+          "text": "Valid login, invalid login, protected profile and per-visitor throttling pass before and after rollback.",
+          "state": "pending"
+        },
+        {
+          "id": "A2",
+          "text": "Attach sanitized hosting evidence from the verification below, including the tested revision and any remaining limitations.",
+          "state": "pending"
+        }
+      ],
+      "verify": [
+        "Record revisions, sanitized HTTP statuses and rollback duration in the March 2027 rehearsal."
+      ],
+      "dependsOn": [
+        "T79",
+        "T80"
+      ],
+      "issue": "https://github.com/farzad-bahadorifar/mehrchain/issues/121",
+      "id": "T81",
+      "status": "Blocked",
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-18",
+          "event": "Ready",
+          "evidence": "Explicit task definition supplied."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Blocked",
+          "evidence": "Wait for T79, T80 and a staging host."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Issue linked",
+          "evidence": "https://github.com/farzad-bahadorifar/mehrchain/issues/121"
+        }
+      ],
+      "blockedReason": "Wait for T79, T80 and a staging host."
+    },
+    {
+      "title": "Verify signed APK sign-in and cold relaunch on device",
+      "type": "verification",
+      "area": "android-release",
+      "priority": "P0",
+      "goal": "Establish whether the signed candidate is safe to recommend after the reported failure.",
+      "scope": [
+        "TASK-BUG-01 / v1.0.1 stabilization — android release"
+      ],
+      "outOfScope": [
+        "Publishing or resuming promotion"
+      ],
+      "inputs": [
+        "app-version.json",
+        ".github/workflows/build-apk.yml",
+        "apps/mehrchain-frontend/src/app/core/services/auth.service.ts"
+      ],
+      "contextRefs": [
+        "D-006",
+        "D-007"
+      ],
+      "steps": [
+        "Verify the candidate checksum, package, signer and affected login method identified by T74.",
+        "Test a fresh install and compatible upgrade on disposable devices. Sign in, read profile, terminate and relaunch."
+      ],
+      "acceptance": [
+        {
+          "id": "A1",
+          "text": "Both sessions restore the expected account. Synced habits survive upgrade and logout clears the session.",
+          "state": "pending"
+        },
+        {
+          "id": "A2",
+          "text": "Attach sanitized android release evidence from the verification below, including the tested revision and any remaining limitations.",
+          "state": "pending"
+        }
+      ],
+      "verify": [
+        "Repeat on the affected configuration and retain sanitized evidence of each path and the Chrome control."
+      ],
+      "dependsOn": [
+        "T74"
+      ],
+      "issue": "https://github.com/farzad-bahadorifar/mehrchain/issues/122",
+      "id": "T82",
+      "status": "Blocked",
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-18",
+          "event": "Ready",
+          "evidence": "Explicit task definition supplied."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Blocked",
+          "evidence": "Wait for T74, a verified candidate addressing the failure and an authorized device."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Issue linked",
+          "evidence": "https://github.com/farzad-bahadorifar/mehrchain/issues/122"
+        }
+      ],
+      "blockedReason": "Wait for T74, a verified candidate addressing the failure and an authorized device."
+    },
+    {
+      "title": "Review same-day heart retraction in Show Up",
+      "type": "analysis",
+      "area": "heart-undo",
+      "priority": "P1",
+      "goal": "Approve a reversible heart interaction for the sender without a negative partner alert.",
+      "scope": [
+        "TASK-UX-03A / v1.1.0 — heart undo"
+      ],
+      "outOfScope": [
+        "Production code, unapproved behavior or unrelated redesigns"
+      ],
+      "inputs": [
+        "apps/mehrchain-frontend/src/app/features/chain/chain.html",
+        "apps/mehrchain-backend/src/app/chain/chain.service.ts",
+        "docs/ui_ux_discovery_plan.md"
+      ],
+      "contextRefs": [
+        "D-008",
+        "D-010"
+      ],
+      "steps": [
+        "Compare a sent heart, retraction, failed retry and next-morning acknowledgement across two account time zones.",
+        "Document the decision and current/proposed states in design/ux/t83-heart-undo/ with index.html, analysis.md, checklist.md and decisions.md."
+      ],
+      "acceptance": [
+        {
+          "id": "A1",
+          "text": "Both counts converge after refresh. Define the cutoff, replay behavior and what the partner sees.",
+          "state": "pending"
+        },
+        {
+          "id": "A2",
+          "text": "Record the owner decision, exact reviewed artifact and all unresolved conditions before opening an implementation card.",
+          "state": "pending"
+        }
+      ],
+      "verify": [
+        "Review the standalone HTML in both themes at phone and desktop widths with synthetic fixtures. Record the owner's decision against the exact artifact and reconcile affected D-IDs before implementation."
+      ],
+      "dependsOn": [
+        "T75",
+        "T76",
+        "T77",
+        "T78",
+        "T80",
+        "T82",
+        "T48",
+        "T61",
+        "T62"
+      ],
+      "issue": "https://github.com/farzad-bahadorifar/mehrchain/issues/123",
+      "id": "T83",
+      "status": "Blocked",
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-18",
+          "event": "Ready",
+          "evidence": "Explicit task definition supplied."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Blocked",
+          "evidence": "Requires the stability exit checks and listed dependencies."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Issue linked",
+          "evidence": "https://github.com/farzad-bahadorifar/mehrchain/issues/123"
+        }
+      ],
+      "blockedReason": "Requires the stability exit checks and listed dependencies."
+    },
+    {
+      "title": "Define the same-day check-in reversal contract",
+      "type": "analysis",
+      "area": "completion-undo",
+      "priority": "P1",
+      "goal": "Decide how an accidental completion can be reversed without corrupting the partner view or earned rewards.",
+      "scope": [
+        "TASK-UX-03B / v1.1.0 — completion undo"
+      ],
+      "outOfScope": [
+        "Production code, unapproved behavior or unrelated redesigns"
+      ],
+      "inputs": [
+        "apps/mehrchain-backend/src/app/commitments/commitments.service.ts",
+        "apps/mehrchain-backend/src/app/mero/mero.service.ts",
+        "apps/mehrchain-frontend/src/app/core/store/commitment.store.ts",
+        "docs/ui_ux_discovery_plan.md"
+      ],
+      "contextRefs": [
+        "D-001",
+        "D-008",
+        "D-009"
+      ],
+      "steps": [
+        "Trace undo before and after a heart, on day 21, at local midnight and during a concurrent partner acknowledgement.",
+        "Document the decision and current/proposed states in design/ux/t84-completion-undo/ with index.html, analysis.md, checklist.md and decisions.md."
+      ],
+      "acceptance": [
+        {
+          "id": "A1",
+          "text": "The state table covers atomic log, streak, Journey, support and reward effects, permanent colors, replay and next-morning eligibility.",
+          "state": "pending"
+        },
+        {
+          "id": "A2",
+          "text": "Record the owner decision, exact reviewed artifact and all unresolved conditions before opening an implementation card.",
+          "state": "pending"
+        }
+      ],
+      "verify": [
+        "Review the standalone HTML in both themes at phone and desktop widths with synthetic fixtures. Record the owner's decision against the exact artifact and reconcile affected D-IDs before implementation."
+      ],
+      "dependsOn": [
+        "T75",
+        "T76",
+        "T77",
+        "T78",
+        "T80",
+        "T82",
+        "T33",
+        "T61",
+        "T62",
+        "T83"
+      ],
+      "issue": "https://github.com/farzad-bahadorifar/mehrchain/issues/124",
+      "id": "T84",
+      "status": "Blocked",
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-18",
+          "event": "Ready",
+          "evidence": "Explicit task definition supplied."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Blocked",
+          "evidence": "Requires the stability exit checks and listed dependencies."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Issue linked",
+          "evidence": "https://github.com/farzad-bahadorifar/mehrchain/issues/124"
+        }
+      ],
+      "blockedReason": "Requires the stability exit checks and listed dependencies."
+    },
+    {
+      "title": "Decide eligibility for logging the previous calendar day",
+      "type": "analysis",
+      "area": "yesterday",
+      "priority": "P1",
+      "goal": "Define a single previous-local-date correction without opening arbitrary historical edits.",
+      "scope": [
+        "TASK-UX-02A / v1.1.0 — yesterday"
+      ],
+      "outOfScope": [
+        "Production code, unapproved behavior or unrelated redesigns"
+      ],
+      "inputs": [
+        "apps/mehrchain-backend/src/app/commitments/commitments.service.ts",
+        "apps/mehrchain-backend/src/app/commitments/commitment-lifecycle.service.ts",
+        "apps/mehrchain-frontend/src/app/features/dashboard/dashboard.ts",
+        "docs/ui_ux_discovery_plan.md"
+      ],
+      "contextRefs": [
+        "D-001",
+        "D-008",
+        "D-009"
+      ],
+      "steps": [
+        "Model today already logged, duplicate yesterday, two days ago, DST, archive boundaries and the 21st day.",
+        "Document the decision and current/proposed states in design/ux/t85-yesterday/ with index.html, analysis.md, checklist.md and decisions.md."
+      ],
+      "acceptance": [
+        {
+          "id": "A1",
+          "text": "Examples specify allowed dates, unique logs, streak recalculation, Journey, Mero, archive disposition and partner visibility.",
+          "state": "pending"
+        },
+        {
+          "id": "A2",
+          "text": "Record the owner decision, exact reviewed artifact and all unresolved conditions before opening an implementation card.",
+          "state": "pending"
+        }
+      ],
+      "verify": [
+        "Review the standalone HTML in both themes at phone and desktop widths with synthetic fixtures. Record the owner's decision against the exact artifact and reconcile affected D-IDs before implementation."
+      ],
+      "dependsOn": [
+        "T75",
+        "T76",
+        "T77",
+        "T78",
+        "T80",
+        "T82",
+        "T35",
+        "T36",
+        "T37",
+        "T84"
+      ],
+      "issue": "https://github.com/farzad-bahadorifar/mehrchain/issues/125",
+      "id": "T85",
+      "status": "Blocked",
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-18",
+          "event": "Ready",
+          "evidence": "Explicit task definition supplied."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Blocked",
+          "evidence": "Requires the stability exit checks and listed dependencies."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Issue linked",
+          "evidence": "https://github.com/farzad-bahadorifar/mehrchain/issues/125"
+        }
+      ],
+      "blockedReason": "Requires the stability exit checks and listed dependencies."
+    },
+    {
+      "title": "Specify the daily reminder delivery contract",
+      "type": "analysis",
+      "area": "daily-reminder",
+      "priority": "P1",
+      "goal": "Approve an opt-in daily reminder schedule distinct from absence notices and partner nudges.",
+      "scope": [
+        "TASK-UX-02B-2 / v1.1.0 — daily reminder"
+      ],
+      "outOfScope": [
+        "Production code, unapproved behavior or unrelated redesigns"
+      ],
+      "inputs": [
+        "apps/mehrchain-frontend/src/app/core/services/notification.service.ts",
+        "docs/roadmap/evidence/t41-notification-inventory.md",
+        "docs/ui_ux_discovery_plan.md"
+      ],
+      "contextRefs": [
+        "D-011",
+        "D-010"
+      ],
+      "steps": [
+        "Compare permission denial, unsupported platform, rescheduling, timezone change, completion and cancellation.",
+        "Document the decision and current/proposed states in design/ux/t86-daily-reminder/ with index.html, analysis.md, checklist.md and decisions.md."
+      ],
+      "acceptance": [
+        {
+          "id": "A1",
+          "text": "Specify local send time, deduplication, quiet behavior, delivery feedback and cancellation on each platform.",
+          "state": "pending"
+        },
+        {
+          "id": "A2",
+          "text": "Record the owner decision, exact reviewed artifact and all unresolved conditions before opening an implementation card.",
+          "state": "pending"
+        }
+      ],
+      "verify": [
+        "Review the standalone HTML in both themes at phone and desktop widths with synthetic fixtures. Record the owner's decision against the exact artifact and reconcile affected D-IDs before implementation."
+      ],
+      "dependsOn": [
+        "T75",
+        "T76",
+        "T77",
+        "T78",
+        "T80",
+        "T82",
+        "T41",
+        "T43"
+      ],
+      "issue": "https://github.com/farzad-bahadorifar/mehrchain/issues/126",
+      "id": "T86",
+      "status": "Blocked",
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-18",
+          "event": "Ready",
+          "evidence": "Explicit task definition supplied."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Blocked",
+          "evidence": "Requires the stability exit checks and listed dependencies."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Issue linked",
+          "evidence": "https://github.com/farzad-bahadorifar/mehrchain/issues/126"
+        }
+      ],
+      "blockedReason": "Requires the stability exit checks and listed dependencies."
+    },
+    {
+      "title": "Isolate the dark-mode Share button contrast defect",
+      "type": "analysis",
+      "area": "share-contrast",
+      "priority": "P2",
+      "goal": "Identify the exact foreground and background responsible for the reported cyan-on-white Share label.",
+      "scope": [
+        "TASK-UI-01 / v1.1.0 — share contrast"
+      ],
+      "outOfScope": [
+        "Production code, unapproved behavior or unrelated redesigns"
+      ],
+      "inputs": [
+        "apps/mehrchain-frontend/src/app/features/chain/components/invite-section/invite-section.html",
+        "docs/ui_ux_discovery_plan.md"
+      ],
+      "contextRefs": [
+        "D-005",
+        "D-010"
+      ],
+      "steps": [
+        "Measure computed colors in Connect on the affected Android browser in both themes and inspect pressed and disabled states.",
+        "Document the decision and current/proposed states in design/ux/t87-share-contrast/ with index.html, analysis.md, checklist.md and decisions.md."
+      ],
+      "acceptance": [
+        {
+          "id": "A1",
+          "text": "Record ratios and the responsible rule. Compare a scoped proposal against a 4.5:1 normal-text target for enabled labels.",
+          "state": "pending"
+        },
+        {
+          "id": "A2",
+          "text": "Record the owner decision, exact reviewed artifact and all unresolved conditions before opening an implementation card.",
+          "state": "pending"
+        }
+      ],
+      "verify": [
+        "Review the standalone HTML in both themes at phone and desktop widths with synthetic fixtures. Record the owner's decision against the exact artifact and reconcile affected D-IDs before implementation."
+      ],
+      "dependsOn": [
+        "T75",
+        "T76",
+        "T77",
+        "T78",
+        "T80",
+        "T82",
+        "T26",
+        "T34",
+        "T63"
+      ],
+      "issue": "https://github.com/farzad-bahadorifar/mehrchain/issues/127",
+      "id": "T87",
+      "status": "Blocked",
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-18",
+          "event": "Ready",
+          "evidence": "Explicit task definition supplied."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Blocked",
+          "evidence": "Requires the stability exit checks and listed dependencies. Also requires an affected Android device."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Issue linked",
+          "evidence": "https://github.com/farzad-bahadorifar/mehrchain/issues/127"
+        }
+      ],
+      "blockedReason": "Requires the stability exit checks and listed dependencies. Also requires an affected Android device."
+    },
+    {
+      "title": "Review a themed habit picker for both invitation paths",
+      "type": "analysis",
+      "area": "invite-picker",
+      "priority": "P2",
+      "goal": "Approve a themed alternative to the oversized native Android dialog in both acceptance paths.",
+      "scope": [
+        "TASK-UI-02 / v1.1.0 — invite picker"
+      ],
+      "outOfScope": [
+        "Production code, unapproved behavior or unrelated redesigns"
+      ],
+      "inputs": [
+        "apps/mehrchain-frontend/src/app/features/chain/chain.html",
+        "apps/mehrchain-frontend/src/app/features/chain/components/chain-card/chain-card.html",
+        "docs/ui_ux_discovery_plan.md"
+      ],
+      "contextRefs": [
+        "D-005",
+        "D-010"
+      ],
+      "steps": [
+        "Compare T49 with the current selectors using zero, one and many habits, long names and an unavailable choice.",
+        "Document the decision and current/proposed states in design/ux/t88-invite-picker/ with index.html, analysis.md, checklist.md and decisions.md."
+      ],
+      "acceptance": [
+        {
+          "id": "A1",
+          "text": "Specify focus return, keyboard navigation, cancel, accessible labels, retry and preservation of the chosen habit in both paths.",
+          "state": "pending"
+        },
+        {
+          "id": "A2",
+          "text": "Record the owner decision, exact reviewed artifact and all unresolved conditions before opening an implementation card.",
+          "state": "pending"
+        }
+      ],
+      "verify": [
+        "Review the standalone HTML in both themes at phone and desktop widths with synthetic fixtures. Record the owner's decision against the exact artifact and reconcile affected D-IDs before implementation."
+      ],
+      "dependsOn": [
+        "T75",
+        "T76",
+        "T77",
+        "T78",
+        "T80",
+        "T82",
+        "T49",
+        "T63"
+      ],
+      "issue": "https://github.com/farzad-bahadorifar/mehrchain/issues/128",
+      "id": "T88",
+      "status": "Blocked",
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-18",
+          "event": "Ready",
+          "evidence": "Explicit task definition supplied."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Blocked",
+          "evidence": "Requires the stability exit checks and listed dependencies."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Issue linked",
+          "evidence": "https://github.com/farzad-bahadorifar/mehrchain/issues/128"
+        }
+      ],
+      "blockedReason": "Requires the stability exit checks and listed dependencies."
+    },
+    {
+      "title": "Deliver an opted-in daily web reminder with the app closed",
+      "type": "implementation",
+      "area": "web-push",
+      "priority": "P1",
+      "goal": "A subscribed user receives one scheduled reminder on a supported browser while the app is closed.",
+      "scope": [
+        "TASK-UX-02B-2 / v1.1.0 — web push"
+      ],
+      "outOfScope": [
+        "Android local delivery and absence messaging"
+      ],
+      "inputs": [
+        "ngsw-config.json",
+        "apps/mehrchain-frontend/src/app/core/services/notification.service.ts",
+        "apps/mehrchain-backend/src/app/app.module.ts"
+      ],
+      "contextRefs": [
+        "D-011",
+        "D-006"
+      ],
+      "steps": [
+        "Use the approved T86 timing rules and a test push subscription.",
+        "Connect scheduler, subscription lifecycle and worker delivery. Handle expired subscriptions without duplicate sends."
+      ],
+      "acceptance": [
+        {
+          "id": "A1",
+          "text": "One notification arrives after closing the app. Cancellation prevents delivery and unsupported devices receive honest feedback.",
+          "state": "pending"
+        },
+        {
+          "id": "A2",
+          "text": "Record the owner decision, exact reviewed artifact and all unresolved conditions before opening an implementation card.",
+          "state": "pending"
+        }
+      ],
+      "verify": [
+        "Schedule, reschedule and cancel with controlled accounts on supported and unsupported clients. Retain sanitized delivery times."
+      ],
+      "dependsOn": [
+        "T86"
+      ],
+      "issue": "https://github.com/farzad-bahadorifar/mehrchain/issues/129",
+      "id": "T89",
+      "status": "Blocked",
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-18",
+          "event": "Ready",
+          "evidence": "Explicit task definition supplied."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Blocked",
+          "evidence": "Requires T86, approved OpenSpec scope and staging Web Push configuration."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Issue linked",
+          "evidence": "https://github.com/farzad-bahadorifar/mehrchain/issues/129"
+        }
+      ],
+      "blockedReason": "Requires T86, approved OpenSpec scope and staging Web Push configuration."
+    },
+    {
+      "title": "Verify Android daily reminders while the app is closed",
+      "type": "verification",
+      "area": "native-reminders",
+      "priority": "P1",
+      "goal": "Measure actual local delivery on a physical Android device independently of immediate test notifications.",
+      "scope": [
+        "TASK-UX-02B-2 / v1.1.0 — native reminders"
+      ],
+      "outOfScope": [
+        "Web Push and speculative plugin changes"
+      ],
+      "inputs": [
+        "capacitor.config.ts",
+        "apps/mehrchain-frontend/src/app/core/services/notification.service.ts"
+      ],
+      "contextRefs": [
+        "D-011",
+        "D-006"
+      ],
+      "steps": [
+        "Record device, OS, permissions and schedule using a disposable habit.",
+        "Close the app normally and observe delivery. Repeat after changing time, cancellation and permission denial."
+      ],
+      "acceptance": [
+        {
+          "id": "A1",
+          "text": "Record expected and observed timestamps, duplicate counts and recovery after restoring permissions. File a separate defect for any failed case.",
+          "state": "pending"
+        },
+        {
+          "id": "A2",
+          "text": "Record the owner decision, exact reviewed artifact and all unresolved conditions before opening an implementation card.",
+          "state": "pending"
+        }
+      ],
+      "verify": [
+        "Repeat with the screen locked and compare pending notification IDs with observed delivery."
+      ],
+      "dependsOn": [
+        "T86"
+      ],
+      "issue": "https://github.com/farzad-bahadorifar/mehrchain/issues/130",
+      "id": "T90",
+      "status": "Blocked",
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-18",
+          "event": "Ready",
+          "evidence": "Explicit task definition supplied."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Blocked",
+          "evidence": "Requires T86 and a named Android phone."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Issue linked",
+          "evidence": "https://github.com/farzad-bahadorifar/mehrchain/issues/130"
+        }
+      ],
+      "blockedReason": "Requires T86 and a named Android phone."
     }
   ]
 }

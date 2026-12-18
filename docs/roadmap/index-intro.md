@@ -7,6 +7,28 @@ row is one independently verifiable outcome. Its card defines inputs, scope,
 starting files, steps, acceptance and verification. Do not add vague umbrellas
 such as "improve UI", "finish authentication" or "test everything".
 
+## December 18 intake — stabilization and v1.1
+
+The technical backlog and December 18 launch notes describe targets, not release
+promises. Each card names its external TASK reference. Use the registry for
+current status and GitHub for discussion. Reuse T29, T30 and T56 for device and
+account checks. Never attach credentials, production records or raw session logs.
+
+- **T74–T82:** Diagnose signed login before scoping a repair. Keep APK promotion
+  paused until T82 passes. T77 must establish honest failure behavior. If a
+  check fails, link a focused fix and repeat the check before clearing the gate.
+  T79–T81 cover continuity planning, restore proof and rehearsal. The reported
+  May 2027 limit needs confirmation. Production cutover requires separate scope.
+- **T83–T88:** Start after signed login, honest check-ins and reminders, safe
+  errors, isolated restore and the two-account CI loop pass. Record owner decisions
+  about calendar boundaries, permanent colors, relationship consent and weekly
+  eligibility before implementing affected changes. Require an approved wireframe
+  and a separate implementation card for each UI change.
+- **T89–T90:** Web delivery and Android delivery verification are independent.
+  An immediate notification or a permission grant does not establish delivery.
+- **Later targets:** Resting Chains, weekly rhythm and full Memories remain
+  outside v1.1. D-013 is a candidate only. T35–T40 do not certify shipment.
+
 ## Read first: known facts and why this path was chosen
 
 Read [decision memory](context.md), [workflow](workflow.md) and
