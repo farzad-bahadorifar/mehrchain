@@ -14,16 +14,16 @@ MehrChain is an open-source, mindful growth companion designed to help people co
     
 - 📱 **Web App (PWA):** [mehrchain.pages.dev](https://mehrchain.pages.dev/ "null")
     
-- 📦 **Android APK:** [GitHub Releases](https://github.com/farzad-bahadorifar/mehrchain/releases/latest "null")
+- 📦 **Android APK:** [Release history](https://github.com/farzad-bahadorifar/mehrchain/releases/latest). Promotion of 1.0.0 paused after a November 30, 2026 sign-in failure report. Use the [Web PWA](https://mehrchain.pages.dev/) pending device verification.
     
 
-> **Development status:** See the [active roadmap](https://gemini.google.com/app/docs/development_roadmap.md "null"), [task evidence](https://gemini.google.com/app/docs/roadmap/completed.md "null"), and source version metadata. Local checks, deployment, and real-device acceptance are tracked separately.
+> **Development status:** See the [active roadmap](docs/development_roadmap.md "null"), [task evidence](docs/roadmap/completed.md "null"), and source version metadata. Local checks, deployment, and real-device acceptance are tracked separately.
 
-[Version metadata](https://gemini.google.com/app/app-version.json "null")  
+[Version metadata](app-version.json)
 
 ## 🤝 Seeking Co-Founder, Contributors & Infrastructure Partners
 
-MehrChain is built with love from Iran through an AI-augmented engineering workflow. While the full-stack architecture, PWA, Android build, and structured V2 engineering roadmap (`T29`–`T53`) are actively progressing, international payment restrictions currently block access to paid global infrastructure (such as custom domains, production Resend SMTP configuration in `D-002`, and dedicated cloud hosting).
+MehrChain is built with love from Iran through an AI-augmented engineering workflow. While the full-stack architecture, PWA, Android build, and engineering roadmap are actively progressing, international payment restrictions currently block access to paid global infrastructure (such as custom domains, production Resend SMTP configuration in `D-002`, and dedicated cloud hosting).
 
 We are actively looking for:
 
@@ -31,7 +31,7 @@ We are actively looking for:
     
 2. **Infrastructure Sponsors:** Support with domain registration, transactional email (Resend), or cloud credits to help transition MehrChain from free-tier hosting (`github.io` & `pages.dev`) to a full global launch.
     
-3. **Open-Source Contributors:** Frontend (Angular 21), Backend (NestJS 11), and UI/UX contributors to pick up scoped, atomic tasks from our [active roadmap](https://gemini.google.com/app/docs/development_roadmap.md "null") (`T29`–`T53`).
+3. **Open-Source Contributors:** Frontend (Angular 21), Backend (NestJS 11), and UI/UX contributors to pick up scoped, atomic tasks from our [active roadmap](docs/development_roadmap.md "null") after checking the blockers on each card.
     
 
 💬 **Interested in partnering or helping out?** Reach out via [GitHub Issues](https://github.com/farzad-bahadorifar/mehrchain/issues "null") or connect with the founder on X/Threads.
@@ -46,7 +46,7 @@ MehrChain bridges **mindful well-being** with **habit formation mechanics** and 
     
 - **Completion-First Support:** Show up for yourself first—complete your own daily commitment to unlock sending supportive hearts to your chain (`D-008`).
     
-- **Mindful Journeys & Memories:** Choose between finite shared experiences or an "Endless Journey" where every attempt is honored as a lasting memory (`D-009`).
+- **Planned Journey Memories:** The approved designs cover solo and shared experiences, including past Endless attempts (`D-009`).
     
 - **Mindful Companion:** **Mero** is your gentle companion that celebrates every spark, waits patiently when you are away, and unlocks custom aura colors after 21 consecutive days (`D-001`).
     
@@ -55,7 +55,7 @@ MehrChain bridges **mindful well-being** with **habit formation mechanics** and 
 
 ## Before Contributing
 
-Read [the active roadmap](https://gemini.google.com/app/docs/development_roadmap.md "null"), [decision memory](https://gemini.google.com/app/docs/roadmap/context.md "null"), and [CONTRIBUTING.md](https://gemini.google.com/app/CONTRIBUTING.md "null") before development. Use English for all project-authored development material, issue/PR text, and UI copy; keep the original Persian poem at the top of this file unchanged.
+Read [the active roadmap](docs/development_roadmap.md "null"), [decision memory](docs/roadmap/context.md "null"), and [CONTRIBUTING.md](CONTRIBUTING.md "null") before development. Use English for all project-authored development material, issue/PR text, and UI copy; keep the original Persian poem at the top of this file unchanged.
 
 ## 🌟 Key Capabilities
 
@@ -129,31 +129,29 @@ Docker build, runtime settings, and deployment checks.
 
 Instead of vague milestones, MehrChain tracks every change as an atomic, verifiable task card in the [**Active Roadmap**](docs/development_roadmap.md).
 
-|   |   |   |
-|---|---|---|
-|**Workstream**|**Active Cards**|**Focus & Status**|
-|**V2 Profile & Tokens**|`T20`–`T28`|V2 design tokens, Profile routes (Account, Badges, Colors, Appearance), username handling (**Done Locally**)|
-|**Completion-Only Support & Chain Views**|`T33`, `T34`|Auditing heart eligibility rules (`D-008`) and separate Connect / Show Up views (**Ready**)|
-|**Experiences, Attempts & Pair Outcomes**|`T35`, `T36`, `T37`|Finite experiences vs. Endless commitments, 3-day archive rules, joint outcomes (**Ready**)|
-|**Journey Memories**|`T38`, `T39`, `T40`|Solo and shared memory archives across ongoing, successful, and unfinished attempts (**Ready**)|
-|**Notifications & Private Why**|`T41`–`T44`|Platform delivery inventory, voluntary private "Why", absence reminders, anti-spam partner nudges (**Ready**)|
-|**UI Refinements & Diagnostics**|`T29`–`T31`, `T45`–`T53`|Live route diagnostics, PWA phone verification, responsive frame audits, invite continuation (**Active Queue**)|
+| Card | Status | What is needed |
+| --- | --- | --- |
+| [T29 · Username verification](docs/roadmap/tasks/T29.md) | Blocked · P1 | Authorized disposable production account for save and removal checks after the Deplexo cutover. |
+| [T30 · Profile V2](docs/roadmap/tasks/T30.md) | Blocked · P1 | Named Android phone, candidate build and test account for Chrome and installed PWA checks. |
+| [T56 · Welcome cold start](docs/roadmap/tasks/T56.md) | Blocked · P1 | Android phone and verified T55 build for five fresh launches and five restarts. |
+
+See the [completed ledger](docs/roadmap/completed.md) for T33–T53 and the [dropped ledger](docs/roadmap/dropped.md) for T31. T35–T40 cover contracts and wireframes. The full Memories experience remains planned.
 
 ## 📚 Technical Documentation
 
 - 📐 [**Development Roadmap**](docs/development_roadmap.md) — Current task registry, review gates, release dependencies, and linked historical evidence.
     
-- 🧭 [**Decisions & Known Constraints**](https://gemini.google.com/app/docs/roadmap/context.md "null") — Dated reasons (`D-001` to `D-011`), known blockers, work not to repeat, and explicit reopening conditions.
+- 🧭 [**Decisions & Known Constraints**](docs/roadmap/context.md "null") — Dated reasons (`D-001` to `D-012`), known blockers, work not to repeat, and explicit reopening conditions.
     
-- 🔭 [**Product Direction**](https://gemini.google.com/app/docs/roadmap/direction.md "null") — Why the product evolved this way, near-term outcomes, and future unknowns.
+- 🔭 [**Product Direction**](docs/roadmap/direction.md "null") — Why the product evolved this way, near-term outcomes, and future unknowns.
     
-- ✅ [**Completed Ledger**](https://gemini.google.com/app/docs/roadmap/completed.md "null") — Exact completed outcomes and verification evidence outside the active queue.
+- ✅ [**Completed Ledger**](docs/roadmap/completed.md "null") — Exact completed outcomes and verification evidence outside the active queue.
     
-- 🎨 [**Wireframe Delivery Contract**](https://gemini.google.com/app/docs/ui_ux_discovery_plan.md "null") — Clickable previews and design system rules.
+- 🎨 [**Wireframe Delivery Contract**](docs/ui_ux_discovery_plan.md "null") — Clickable previews and design system rules.
     
-- 🔗 [**Chain Feature Specification**](https://gemini.google.com/app/docs/chain_feature_spec.md "null") — Architecture, state machine, and data models for Chain.
+- 🔗 [**Chain Feature Specification**](docs/chain_feature_spec.md "null") — Architecture, state machine, and data models for Chain.
     
-- 🤖 [**AI Context & Rules**](https://gemini.google.com/app/GEMINI.md "null") — Monorepo rules and task lifecycle protocols.
+- 🤖 [**AI Context & Rules**](GEMINI.md "null") — Monorepo rules and task lifecycle protocols.
     
 
 ## 🚀 Quick Start
@@ -226,4 +224,4 @@ npx cap open android
 
 ## 📄 License
 
-This project is licensed under the [MIT License](https://gemini.google.com/app/LICENSE "null").
+This project is licensed under the [MIT License](LICENSE "null").

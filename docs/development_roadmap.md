@@ -17,7 +17,7 @@ Read [decision memory](roadmap/context.md), [workflow](roadmap/workflow.md) and
 | [D-001: Mero's first color](roadmap/context.md#d-001) | No custom palette/save before one habit reaches 21 consecutive days. Then the user chooses/names a color. Later slots use a separate ladder. |
 | [D-002: Resend email](roadmap/context.md#d-002) | The recorded domain/sender/configuration prerequisites are not ready. Do not rediscover this as an unexplained OTP bug unless conditions change. |
 | [D-003: SMS](roadmap/context.md#d-003) | Not a current route per the owner. Do not invent a provider-related cause or automatically implement SMS. |
-| [D-004: live username](roadmap/context.md#d-004) | Timeouts block diagnosis; improved UI copy is not a backend repair. |
+| [D-004: live username](roadmap/context.md#d-004) | T72 restored ingress. T29 still needs authorized production username save and removal checks. |
 | [D-008: completion-only support](roadmap/context.md#d-008) | Completion creates a support card and may be acknowledged the next morning. T33/T34 record the approved contract and design; T61-T63 track their implementation. |
 | [D-009: experiences and memories](roadmap/context.md#d-009) | Finite experiences, joint outcomes and new Endless attempts differ from the current lifecycle. Settle contracts before Journey wireframes or implementation. |
 | [D-011: Why and reminders](roadmap/context.md#d-011) | Timing and platform delivery are not accepted yet. Inventory first; choose an exact schedule and nudge cap, preserving private optional Why. |
@@ -122,11 +122,11 @@ of the public RC3 APK.
 **Android 1.0.0:** The [signed baseline](roadmap/evidence/2026-11-19-android-1.0.0.md)
 records the owner-approved separate Android installation and signing identity.
 
-T29 resumes only when its network blocker changes. T30's existing Profile phone
+After the [Deplexo cutover](roadmap/evidence/2026-11-19-t72-hosting-rehearsal.md), [T29](https://github.com/farzad-bahadorifar/mehrchain/issues/88) needs a disposable production account. [T30](https://github.com/farzad-bahadorifar/mehrchain/issues/89) Profile phone
 acceptance remains independent and is not replaced by T51. The November 2 owner
 request supersedes the unexecuted T31 study; its history is retained as Dropped.
 T54 owns the local whole-belly drag repair, T55 the separate local startup-style
-fix, and T56 the installed Android PWA cold-start acceptance after deployment.
+fix, and [T56](https://github.com/farzad-bahadorifar/mehrchain/issues/113) the installed Android PWA cold-start acceptance after deployment.
 See [D-012](roadmap/context.md#d-012) and the [interaction evidence](roadmap/evidence/t54-mero-light.md) /
 [startup evidence](roadmap/evidence/t55-startup-styles.md). Future topics use the same intake path. All
 project-authored development material, issue/PR text and application copy must be
@@ -141,6 +141,6 @@ English; see [contributing](../CONTRIBUTING.md).
 | [T30](roadmap/tasks/T30.md) | Check Profile V2 on Android Chrome and installed PWA | verification | Blocked | P1 |
 | [T56](roadmap/tasks/T56.md) | Verify cold-start Welcome styling on installed Android PWA | verification | Blocked | P1 |
 
-Updated: 2026-11-20, Asia/Tehran. Next ID: T74.
+Updated: 2026-12-18, Asia/Tehran. Next ID: T74.
 
 This table is generated; [tasks.json](roadmap/tasks.json) owns task status.

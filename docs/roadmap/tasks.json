@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-20",
+  "updated": "2026-12-18",
   "lastId": 73,
   "tasks": [
     {
@@ -3978,7 +3978,7 @@
       "dependsOn": [
         "T55"
       ],
-      "issue": null,
+      "issue": "https://github.com/farzad-bahadorifar/mehrchain/issues/113",
       "id": "T56",
       "status": "Blocked",
       "evidence": [
@@ -3994,6 +3994,11 @@
           "date": "2026-11-18",
           "event": "Blocked",
           "evidence": "docs/roadmap/evidence/2026-11-18-main-integration.md#remaining-acceptance"
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Issue linked",
+          "evidence": "https://github.com/farzad-bahadorifar/mehrchain/issues/113"
         }
       ],
       "blockedReason": "No physical Android phone or verified deployed T55 revision is available here. Unblock with an accessible served revision and Android Chrome installation for the ten-launch matrix."
