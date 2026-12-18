@@ -3,9 +3,9 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MehrChain — Small Acts. Big Changes.</title>
-    <meta name="description" content="A quiet companion for daily habits. Show up, grow for yourself, and draw strength from the silent support of those who care when your battery is low.">
+    <meta name="description" content="Track daily habits with MehrChain. Check in on your own or link a habit with a friend and send a heart when they finish theirs.">
     <meta name="theme-color" content="#f1f5f4" id="metaThemeColor">
 
     <link rel="icon" type="image/png" href="./app/favicon.ico">
@@ -266,7 +266,7 @@
                 </a>
 
                 <a href="https://mehrchain.pages.dev" target="_blank" class="px-4 py-1.5 btn-primary rounded-lg text-xs font-extrabold transition-all shadow-sm">
-                    Launch App
+                    Open Web App
                 </a>
             </div>
         </div>
@@ -295,13 +295,13 @@
                         <!-- Philosophy Narrative: Authentic & Uncluttered -->
                         <div class="space-y-3 max-w-xl text-body text-base sm:text-lg leading-relaxed pt-2">
                             <p class="font-medium">
-                                We are here to stay with you as you grow.
+                                Pick one small habit to practice each day.
                             </p>
                             <p class="text-muted text-sm sm:text-base leading-relaxed">
-                                And if you choose, let the people who care see what you are building — to draw strength from their quiet presence, and feel lifted when your battery runs low.
+                                Check in when you finish. If you like, invite a friend to join you. You can each work on a different habit and send a heart when the other person checks in.
                             </p>
                             <p class="heading-accent text-sm font-semibold tracking-wide">
-                                This is the Chain.
+                                That’s a Chain.
                             </p>
                         </div>
 
@@ -309,76 +309,68 @@
                         <div class="flex flex-wrap items-center gap-3.5 pt-3">
                             <a href="https://mehrchain.pages.dev" target="_blank" class="px-6 py-3.5 btn-primary rounded-xl font-extrabold text-sm sm:text-base transition-all transform active:scale-95 flex items-center gap-2">
                                 <i data-lucide="sparkles" class="w-4 h-4"></i>
-                                <span>Start Your Journey</span>
+                                <span>Open the Web App</span>
                             </a>
-                            <a href="https://github.com/farzad-bahadorifar/mehrchain/releases" target="_blank" class="px-5 py-3.5 glass-card-subtle hover:opacity-90 rounded-xl font-bold text-sm sm:text-base transition-all flex items-center gap-2">
-                                <i data-lucide="download" class="w-4 h-4 heading-accent"></i>
-                                <span>Android APK</span>
+                            <a href="#how-it-works" class="px-5 py-3.5 glass-card-subtle hover:opacity-90 rounded-xl font-bold text-sm sm:text-base transition-all flex items-center gap-2">
+                                <i data-lucide="arrow-down" class="w-4 h-4 heading-accent"></i>
+                                <span>How it works</span>
                             </a>
                         </div>
 
                         <!-- Micro Trust Attributes -->
                         <div class="flex flex-wrap items-center gap-5 text-xs text-muted font-semibold pt-4 border-t border-teal-500/20">
-                            <span>No social feeds</span>
+                            <span>Daily check-ins</span>
                             <span>•</span>
-                            <span>No streak guilt</span>
+                            <span>One-to-one support</span>
                             <span>•</span>
-                            <span>Works offline</span>
+                            <span>No public feed</span>
                             <span>•</span>
-                            <span>100% Free & Open Source</span>
+                            <span>Free &amp; open source</span>
                         </div>
 
                     </div>
 
-                    <!-- Right Column: REAL APP CHAIN CARD (1:1 with frontend chain-card.html) -->
+                    <!-- Interactive example of a completed habit -->
                     <div class="lg:col-span-5 flex justify-center lg:justify-end">
                         <div class="w-full max-w-[340px]">
 
-                            <!-- Actual Chain Card: Clean, Authentic, Zero Fluff -->
                             <div class="chain-real-card rounded-2xl p-4 transition-all duration-300">
                                 <div class="flex items-start justify-between gap-3">
                                     
                                     <!-- Partner Avatar & Identity (No @ prefix per T47) -->
                                     <div class="flex items-start gap-3 min-w-0">
                                         <div class="w-9 h-9 rounded-full bg-teal-500/15 heading-accent font-bold flex items-center justify-center shrink-0 text-sm">
-                                            M
+                                            S
                                         </div>
                                         <div class="min-w-0">
                                             <p class="font-semibold text-sm heading-primary truncate">
-                                                Mero
+                                                Sam · Checked in
                                             </p>
                                             <p class="text-sm text-body truncate">
-                                                Drink water after waking up
+                                                Morning walk
                                             </p>
                                         </div>
                                     </div>
 
-                                    <!-- Action Buttons: Interactive Heart + Menu -->
+                                    <!-- Local preview only -->
                                     <div class="flex items-center shrink-0 gap-1">
                                         <button
                                             type="button"
                                             id="chainHeartBtn"
-                                            onclick="toggleChainHeart()"
+                                            onclick="previewHeart()"
                                             class="w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-200 hover:bg-teal-500/10 active:scale-90 cursor-pointer"
-                                            title="Send heart to partner"
+                                            aria-label="Preview sending a heart to Sam"
                                         >
                                             <i id="chainHeartIcon" data-lucide="heart" class="w-5 h-5 text-muted transition-colors"></i>
                                         </button>
                                         
-                                        <button
-                                            type="button"
-                                            class="w-10 h-10 rounded-xl flex items-center justify-center text-muted hover:bg-teal-500/10 transition-colors"
-                                            title="Chain details"
-                                        >
-                                            <i data-lucide="more-vertical" class="w-5 h-5"></i>
-                                        </button>
                                     </div>
 
                                 </div>
                             </div>
 
-                            <p class="text-[11px] text-muted text-center mt-3">
-                                Tap the heart to quietly acknowledge your partner's habit.
+                            <p id="demoMessage" aria-live="polite" class="text-[11px] text-muted text-center mt-3">
+                                Try the heart. This example stays on this page.
                             </p>
 
                         </div>
@@ -390,12 +382,12 @@
         </section>
 
         <!-- SECTION 2: The Two Modes (Solo Journey vs The Silent Chain) -->
-        <section class="py-20 relative z-10 section-alt">
+        <section id="how-it-works" class="py-20 relative z-10 section-alt scroll-mt-14">
             <div class="max-w-5xl mx-auto px-5">
 
                 <div class="text-center max-w-xl mx-auto mb-14 space-y-2">
-                    <span class="text-xs font-bold tracking-widest heading-accent uppercase">How It Functions</span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold heading-primary tracking-tight">Two Modes of Growing</h2>
+                    <span class="text-xs font-bold tracking-widest heading-accent uppercase">How it works</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold heading-primary tracking-tight">On your own or with a friend</h2>
                 </div>
 
                 <div class="grid md:grid-cols-2 gap-8 items-stretch">
@@ -408,22 +400,22 @@
                             </div>
                             <h3 class="text-xl font-bold heading-primary">Solo Journey</h3>
                             <p class="text-sm text-muted leading-relaxed">
-                                You build a habit because you chose it for yourself. No algorithms, no public profiles, no forced 30-day deadlines. Grow on an Endless Journey at your own pace.
+                                Start with something specific, like reading a page after breakfast. Choose a goal or select Endless to keep going without a fixed finish date.
                             </p>
                         </div>
 
                         <ul class="space-y-2.5 text-xs text-body font-medium pt-4 border-t border-teal-500/20">
                             <li class="flex items-center gap-2">
                                 <i data-lucide="check" class="w-3.5 h-3.5 heading-accent"></i>
-                                <span>Endless Journey without forced cutoffs</span>
+                                <span>Mark today’s habit complete</span>
                             </li>
                             <li class="flex items-center gap-2">
                                 <i data-lucide="check" class="w-3.5 h-3.5 heading-accent"></i>
-                                <span>Private "Why" reflection kept solely for you</span>
+                                <span>Follow your streak in Journey</span>
                             </li>
                             <li class="flex items-center gap-2">
                                 <i data-lucide="check" class="w-3.5 h-3.5 heading-accent"></i>
-                                <span>Zero social comparison or public followers</span>
+                                <span>See your badges in Profile</span>
                             </li>
                         </ul>
                     </div>
@@ -436,22 +428,22 @@
                             </div>
                             <h3 class="text-xl font-bold heading-primary">The Silent Chain</h3>
                             <p class="text-sm text-muted leading-relaxed">
-                                When willpower feels heavy and your battery is low, you don't have to walk alone. Link your habit with someone you trust. They see you showed up, and a quiet heart reminds you that your effort is seen.
+                                You might be learning to meditate while a friend takes a morning walk. Link those two habits to see when each of you follows through.
                             </p>
                         </div>
 
                         <ul class="space-y-2.5 text-xs text-body font-medium pt-4 border-t border-teal-500/20">
                             <li class="flex items-center gap-2">
                                 <i data-lucide="check" class="w-3.5 h-3.5 text-amber-400"></i>
-                                <span>Silent feed: no push spam or guilt</span>
+                                <span>Share an invite link from Connect</span>
                             </li>
                             <li class="flex items-center gap-2">
                                 <i data-lucide="check" class="w-3.5 h-3.5 text-amber-400"></i>
-                                <span>Completion hearts that acknowledge effort</span>
+                                <span>See completed habits in Show Up</span>
                             </li>
                             <li class="flex items-center gap-2">
                                 <i data-lucide="check" class="w-3.5 h-3.5 text-amber-400"></i>
-                                <span>Anti-spam respectful partner nudges</span>
+                                <span>Send a heart to cheer your partner on</span>
                             </li>
                         </ul>
                     </div>
@@ -468,7 +460,7 @@
 
                     <!-- Interactive Mero Mood Trigger -->
                     <div class="flex flex-col items-center gap-4">
-                        <div class="relative cursor-pointer" onclick="cycleHeroMeroMood()">
+                        <div class="relative cursor-pointer" role="button" tabindex="0" aria-label="Preview Mero’s next mood" onkeydown="if (event.key === &quot;Enter&quot; || event.key === &quot; &quot;) { event.preventDefault(); this.click(); }" onclick="cycleHeroMeroMood()">
                             <div class="mero-wrapper" id="meroMoodBox" style="width: 150px; height: 150px;">
                                 <div class="mero-belly-glow" id="meroMoodGlow"></div>
                                 <img src="mero.png" alt="Mero" class="mero-img" style="width: 150px; height: 150px;">
@@ -477,7 +469,7 @@
                                 Content & Peaceful
                             </span>
                         </div>
-                        <span class="text-[10px] text-muted">Click Mero to cycle moods</span>
+                        <span class="text-[10px] text-muted">Preview Mero’s moods</span>
                     </div>
 
                     <!-- Mero Context -->
@@ -485,10 +477,10 @@
                         <span class="text-xs font-bold tracking-widest heading-accent uppercase">Your Companion</span>
                         <h2 class="text-2xl sm:text-3xl font-extrabold heading-primary tracking-tight">Meet Mero</h2>
                         <p class="text-sm text-muted leading-relaxed">
-                            Mero is not a gamified coach giving instructions. Mero is a calm presence on your screen. It celebrates when you show up, and sleeps patiently when you need rest.
+                            Mero is the little companion you’ll see as you build your routine. Tap Mero here to preview a few expressions.
                         </p>
                         <p class="text-xs text-muted leading-relaxed">
-                            After 21 days of showing up, unlock Mero's custom glow color — a milestone that belongs strictly to your personal effort.
+                            Check in for the same habit 21 days in a row to unlock your first custom glow color for Mero.
                         </p>
                     </div>
 
@@ -496,13 +488,13 @@
             </div>
         </section>
 
-        <!-- SECTION 4: Roadmap & Honest Horizon -->
+        <!-- SECTION 4: Current product behavior -->
         <section class="py-20 relative z-10 section-alt">
             <div class="max-w-5xl mx-auto px-5">
 
                 <div class="text-center max-w-xl mx-auto mb-12 space-y-2">
-                    <span class="text-xs font-bold tracking-widest heading-accent uppercase">Roadmap Horizon</span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold heading-primary tracking-tight">Where We Stand</h2>
+                    <span class="text-xs font-bold tracking-widest heading-accent uppercase">Daily habits</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold heading-primary tracking-tight">Before you check in</h2>
                 </div>
 
                 <div class="grid sm:grid-cols-3 gap-6">
@@ -510,36 +502,36 @@
                     <!-- Live -->
                     <div class="glass-card rounded-2xl p-6 space-y-3">
                         <div class="flex items-center justify-between">
-                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 uppercase tracking-wider">Live Now</span>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 uppercase tracking-wider">Web app</span>
                             <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
                         </div>
-                        <h4 class="font-bold text-base heading-primary">The Habit Core</h4>
+                        <h4 class="font-bold text-base heading-primary">Stay connected</h4>
                         <p class="text-xs text-muted leading-relaxed">
-                            One-tap Spark button, Endless Journey, 5 Lucide milestone badges, Mero moods, V2 Aurora design, offline PWA, and direct APK download.
+                            Open MehrChain in your browser. You need an internet connection to save check-ins to your account and send hearts.
                         </p>
                     </div>
 
-                    <!-- In Progress -->
+                    <!-- Daily tracking -->
                     <div class="glass-card rounded-2xl p-6 space-y-3 border-teal-500/40">
                         <div class="flex items-center justify-between">
-                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-500/20 heading-accent uppercase tracking-wider">In Active Roadmap</span>
-                            <i data-lucide="hammer" class="w-4 h-4 heading-accent"></i>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-500/20 heading-accent uppercase tracking-wider">Timing</span>
+                            <i data-lucide="calendar" class="w-4 h-4 heading-accent"></i>
                         </div>
-                        <h4 class="font-bold text-base heading-primary">Memories & Chain Views</h4>
+                        <h4 class="font-bold text-base heading-primary">Check in today</h4>
                         <p class="text-xs text-body leading-relaxed">
-                            Separate Connect and Show up views (T34), completion-gated hearts (T33), solo and shared memories in Journey (T38-T40), and private Why motivation (T42).
+                            Check in on the day you do the habit. You can’t add yesterday’s check-in or undo a completion, so tap only when you’re done.
                         </p>
                     </div>
 
-                    <!-- Horizon -->
+                    <!-- Recovery -->
                     <div class="glass-card rounded-2xl p-6 space-y-3">
                         <div class="flex items-center justify-between">
-                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 uppercase tracking-wider">Future Horizon</span>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 uppercase tracking-wider">Missed days</span>
                             <i data-lucide="sunrise" class="w-4 h-4 text-amber-400"></i>
                         </div>
-                        <h4 class="font-bold text-base heading-primary">Kindness Beyond Habits</h4>
+                        <h4 class="font-bold text-base heading-primary">Returning to a habit</h4>
                         <p class="text-xs text-muted leading-relaxed">
-                            Linking personal discipline to small acts of kindness in the world, collective support trees, and internationalization.
+                            After two full missed days, an unfinished habit moves to your archive. Restore it in Journey to start a fresh streak. Reconnecting with a partner takes a new invite.
                         </p>
                     </div>
 
@@ -553,9 +545,9 @@
             <div class="max-w-3xl mx-auto px-5 text-center space-y-6">
 
                 <span class="text-xs font-bold tracking-widest heading-accent uppercase">Open Invitation</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold heading-primary tracking-tight">Built by One. Supported by Many.</h2>
+                <h2 class="text-2xl sm:text-3xl font-extrabold heading-primary tracking-tight">Help improve MehrChain</h2>
                 <p class="text-sm text-muted leading-relaxed max-w-lg mx-auto">
-                    MehrChain is completely open-source under the MIT license. If you believe in quiet growth, kindness, and building technology that doesn't scream for attention, you are warmly invited to contribute.
+                    MehrChain is open source under the MIT license. If you spot a bug, tell us what happened, what you expected and which device and browser you used.
                 </p>
 
                 <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -569,7 +561,7 @@
                     </a>
                     <a href="https://github.com/farzad-bahadorifar/mehrchain/issues" target="_blank" class="px-5 py-2.5 glass-card-subtle hover:opacity-90 rounded-xl text-xs font-bold transition-all flex items-center gap-2">
                         <i data-lucide="circle-dot" class="w-3.5 h-3.5"></i>
-                        <span>Active Issues</span>
+                        <span>Open Issues</span>
                     </a>
                 </div>
 
@@ -581,17 +573,13 @@
             <div class="max-w-5xl mx-auto px-5">
                 <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
                     <div class="space-y-1 text-center sm:text-left">
-                        <h3 class="text-xl font-bold heading-primary">Start right now</h3>
-                        <p class="text-xs text-muted">Open on any device. Works completely offline.</p>
+                        <h3 class="text-xl font-bold heading-primary">Start with one habit</h3>
+                        <p class="text-xs text-muted max-w-md">On Android, use the web app. Sign-in issues have been reported in APK 1.0.0.</p>
                     </div>
 
                     <div class="flex flex-wrap items-center justify-center gap-3">
                         <a href="https://mehrchain.pages.dev" target="_blank" class="px-5 py-2.5 btn-primary rounded-xl text-xs font-extrabold transition-all shadow-md">
                             Open Web App
-                        </a>
-                        <a href="https://github.com/farzad-bahadorifar/mehrchain/releases" target="_blank" class="px-5 py-2.5 glass-card-subtle hover:opacity-90 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5">
-                            <i data-lucide="download" class="w-3.5 h-3.5 heading-accent"></i>
-                            <span>Download APK</span>
                         </a>
                         <div class="p-2 bg-white rounded-xl shadow-md">
                             <div id="qrcode"></div>
@@ -650,30 +638,24 @@
             lucide.createIcons();
         }
 
-        // 2. Real Chain Card Heart Interaction
-        let isHeartFilled = false;
-        function toggleChainHeart() {
-            isHeartFilled = !isHeartFilled;
+        // Preview a single acknowledgement without sending a request.
+        function previewHeart() {
+            const btn = document.getElementById("chainHeartBtn");
+            btn.disabled = true;
             const icon = document.getElementById('chainHeartIcon');
-            const btn = document.getElementById('chainHeartBtn');
+            document.getElementById("demoMessage").textContent = "That’s how you cheer someone on. No heart was sent.";
 
-            if (isHeartFilled) {
-                icon.setAttribute('class', 'w-5 h-5 text-rose-500 fill-rose-500 transform scale-110 transition-all');
-                btn.classList.add('bg-rose-500/10');
+            icon.setAttribute('class', 'w-5 h-5 text-rose-500 fill-rose-500 transform scale-110 transition-all');
+            btn.classList.add('bg-rose-500/10');
 
-                if (typeof confetti === 'function') {
-                    confetti({
-                        particleCount: 28,
-                        spread: 40,
-                        origin: { y: 0.55 },
-                        colors: ['#f43f5e', '#2dd4bf', '#fef08a']
-                    });
-                }
-            } else {
-                icon.setAttribute('class', 'w-5 h-5 text-muted transition-colors');
-                btn.classList.remove('bg-rose-500/10');
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 28,
+                    spread: 40,
+                    origin: { y: 0.55 },
+                    colors: ['#f43f5e', '#2dd4bf', '#fef08a']
+                });
             }
-            lucide.createIcons();
         }
 
         // 3. Mero Mood Showcase in Section 3
