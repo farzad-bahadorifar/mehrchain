@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { AuthService } from '../../core/services/auth.service';
+import { CommitmentService } from '../../core/services/commitment.service';
+import { NotificationService } from '../../core/services/notification.service';
 import { OnboardingComponent } from './onboarding';
 import { commonTestProviders } from '../../../testing/test-providers';
 import { importProvidersFrom } from '@angular/core';
@@ -10,6 +12,7 @@ describe('OnboardingComponent', () => {
   let fixture: ComponentFixture<OnboardingComponent>;
 
   beforeEach(async () => {
+    localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [OnboardingComponent],
       providers: [...commonTestProviders, importProvidersFrom(LucideAngularModule.pick({ Info }))],
@@ -18,6 +21,11 @@ describe('OnboardingComponent', () => {
     fixture = TestBed.createComponent(OnboardingComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    localStorage.clear();
   });
 
   it('should create', () => {
@@ -180,5 +188,132 @@ describe('OnboardingComponent', () => {
     expect(loginOfflineSpy).toHaveBeenCalledWith('demo_user');
     expect(component.isLoginModalOpen()).toBe(false);
     expect(navigateSpy).toHaveBeenCalled();
+  });
+
+  it('records an honest reminder notice during onboarding when web reminders cannot be scheduled', async () => {
+    const authService = TestBed.inject(AuthService);
+    const commitmentService = TestBed.inject(CommitmentService);
+    const notificationService = TestBed.inject(NotificationService);
+
+    vi.spyOn(authService, 'verifyEmail').mockResolvedValue({
+      id: 'user-1',
+      username: 'testuser',
+      email: 'test@example.com',
+      createdAt: new Date().toISOString(),
+    });
+    vi.spyOn(authService, 'navigateAfterLogin').mockImplementation(() => undefined);
+    vi.spyOn(commitmentService, 'addCommitment').mockResolvedValue({
+      id: 'comm-1',
+      title: 'Read 10 pages',
+      category: 'growth',
+      totalDays: -1,
+      currentDay: 0,
+      currentStreak: 0,
+      isCompletedToday: false,
+      startDate: new Date().toISOString(),
+      reminderTime: '08:30',
+      history: [],
+    });
+    vi.spyOn(notificationService, 'scheduleDailyHabitReminder').mockResolvedValue({
+      scheduled: false,
+      status: 'unsupported',
+    });
+
+    component.selectedCategory.set('growth');
+    component.selectedHabit.set('Read 10 pages');
+    component.signUpEmail.set('test@example.com');
+    component.verificationCode.set('123456');
+
+    await component.handleVerifyEmail();
+
+    expect(component.isVerificationModalOpen()).toBe(false);
+    expect(component.reminderNotice()).toBe(
+      'Habit saved. Daily reminders are unavailable on web.',
+    );
+    expect(notificationService.consumePendingNotice()).toBe(
+      'Habit saved. Daily reminders are unavailable on web.',
+    );
+  });
+
+  it('clears reminder notice when native reminder scheduling succeeds during onboarding', async () => {
+    const authService = TestBed.inject(AuthService);
+    const commitmentService = TestBed.inject(CommitmentService);
+    const notificationService = TestBed.inject(NotificationService);
+
+    vi.spyOn(authService, 'verifyEmail').mockResolvedValue({
+      id: 'user-1',
+      username: 'testuser',
+      email: 'test@example.com',
+      createdAt: new Date().toISOString(),
+    });
+    vi.spyOn(authService, 'navigateAfterLogin').mockImplementation(() => undefined);
+    vi.spyOn(commitmentService, 'addCommitment').mockResolvedValue({
+      id: 'comm-1',
+      title: 'Read 10 pages',
+      category: 'growth',
+      totalDays: -1,
+      currentDay: 0,
+      currentStreak: 0,
+      isCompletedToday: false,
+      startDate: new Date().toISOString(),
+      reminderTime: '08:30',
+      history: [],
+    });
+    vi.spyOn(notificationService, 'scheduleDailyHabitReminder').mockResolvedValue({
+      scheduled: true,
+      status: 'scheduled',
+    });
+
+    component.selectedCategory.set('growth');
+    component.selectedHabit.set('Read 10 pages');
+    component.signUpEmail.set('test@example.com');
+    component.verificationCode.set('123456');
+
+    await component.handleVerifyEmail();
+
+    expect(component.reminderNotice()).toBeNull();
+    expect(notificationService.consumePendingNotice()).toBeNull();
+  });
+
+  it('records a fallback notice without failing onboarding when native scheduling rejects', async () => {
+    const authService = TestBed.inject(AuthService);
+    const commitmentService = TestBed.inject(CommitmentService);
+    const notificationService = TestBed.inject(NotificationService);
+
+    vi.spyOn(authService, 'verifyEmail').mockResolvedValue({
+      id: 'user-1',
+      username: 'testuser',
+      email: 'test@example.com',
+      createdAt: new Date().toISOString(),
+    });
+    vi.spyOn(authService, 'navigateAfterLogin').mockImplementation(() => undefined);
+    vi.spyOn(commitmentService, 'addCommitment').mockResolvedValue({
+      id: 'comm-1',
+      title: 'Read 10 pages',
+      category: 'growth',
+      totalDays: -1,
+      currentDay: 0,
+      currentStreak: 0,
+      isCompletedToday: false,
+      startDate: new Date().toISOString(),
+      reminderTime: '08:30',
+      history: [],
+    });
+    vi.spyOn(notificationService, 'scheduleDailyHabitReminder').mockRejectedValue(
+      new Error('Native bridge unavailable'),
+    );
+
+    component.selectedCategory.set('growth');
+    component.selectedHabit.set('Read 10 pages');
+    component.signUpEmail.set('test@example.com');
+    component.verificationCode.set('123456');
+
+    await component.handleVerifyEmail();
+
+    expect(component.isVerificationModalOpen()).toBe(false);
+    expect(component.reminderNotice()).toBe('Habit saved. Reminder could not be scheduled.');
+    expect(notificationService.consumePendingNotice()).toBe(
+      'Habit saved. Reminder could not be scheduled.',
+    );
   });
 });

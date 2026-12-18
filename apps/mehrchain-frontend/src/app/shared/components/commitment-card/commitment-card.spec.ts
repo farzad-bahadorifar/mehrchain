@@ -1,4 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import {
+  NATIVE_NOTIFICATION_ADAPTER,
+  NativeNotificationAdapter,
+} from '../../../core/services/notification.service';
 import { commonTestProviders } from '../../../../testing/test-providers';
 import { CommitmentCardComponent } from './commitment-card';
 
@@ -151,5 +155,65 @@ describe('CommitmentCard', () => {
     component.toggleMenu(new MouseEvent('click'));
     fixture.detectChanges();
     expect(compiled.textContent).toContain('12 days completed');
+  });
+
+  it('shows non-scheduled web reminder label instead of implying an active web alarm', () => {
+    fixture.componentRef.setInput('commitment', {
+      id: 'comm-web-rem',
+      title: 'Morning Yoga',
+      category: 'health',
+      totalDays: -1,
+      currentDay: 1,
+      currentStreak: 1,
+      isCompletedToday: false,
+      startDate: new Date().toISOString(),
+      reminderTime: '08:30',
+      history: [],
+    });
+    component.toggleMenu(new MouseEvent('click'));
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('08:30 (not scheduled on web)');
+  });
+
+  it('shows raw reminder time when running on a supported native platform', async () => {
+    const nativeAdapter: NativeNotificationAdapter = {
+      isNativePlatform: () => true,
+      checkPermissions: vi.fn(async () => ({ display: 'granted' as const })),
+      requestPermissions: vi.fn(async () => ({ display: 'granted' as const })),
+      schedule: vi.fn(async () => ({ notifications: [] })),
+      cancel: vi.fn(async () => undefined),
+      getPending: vi.fn(async () => ({ notifications: [] })),
+      addActionListener: vi.fn(),
+    };
+
+    TestBed.resetTestingModule();
+    await TestBed.configureTestingModule({
+      imports: [CommitmentCardComponent],
+      providers: [
+        ...commonTestProviders,
+        { provide: NATIVE_NOTIFICATION_ADAPTER, useValue: nativeAdapter },
+      ],
+    }).compileComponents();
+
+    const nativeFixture = TestBed.createComponent(CommitmentCardComponent);
+    nativeFixture.componentRef.setInput('commitment', {
+      id: 'comm-native-rem',
+      title: 'Morning Yoga',
+      category: 'health',
+      totalDays: -1,
+      currentDay: 1,
+      currentStreak: 1,
+      isCompletedToday: false,
+      startDate: new Date().toISOString(),
+      reminderTime: '08:30',
+      history: [],
+    });
+    nativeFixture.componentInstance.toggleMenu(new MouseEvent('click'));
+    nativeFixture.detectChanges();
+
+    const text = nativeFixture.nativeElement.textContent || '';
+    expect(text).toContain('08:30');
+    expect(text).not.toContain('not scheduled on web');
   });
 });

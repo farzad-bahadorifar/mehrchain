@@ -49,5 +49,7 @@ Only the stated deliverable is Done. A local-code task does not claim deployment
 - [T71 — Distinguish API ingress failures from account rate limits](tasks/T71.md): A proxy-generated or plain-text 429 reports temporary service unavailability. A genuine API 429 retains retry timing.
 - [T72 — Restore production API reachability through Pages](tasks/T72.md): An uncached Pages API request reaches the production backend and sign-in returns the expected application response.
 - [T73 — Publish the separate signed Android 1.0.0 baseline](tasks/T73.md): GitHub Latest contains the verified 1.0.0 signed APK for com.mehrchain.mobile and the stable update endpoint reports its matching manifest.
+- [T75 — Return a safe response for unexpected API errors](tasks/T75.md): Replace raw unknown Error messages in 500 responses with a stable public message.
+- [T76 — Stop reporting unscheduled web reminders as successful](tasks/T76.md): A granted browser permission alone must never produce a successful daily schedule result.
 
 Earlier implementation/acceptance records remain in [legacy disposition](legacy.md) and linked history.

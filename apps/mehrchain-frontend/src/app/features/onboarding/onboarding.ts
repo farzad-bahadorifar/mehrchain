@@ -66,6 +66,7 @@ export class OnboardingComponent implements OnInit {
     return !!this.authService.getToken();
   }
   readonly sessionLoading = this.authService.sessionLoading;
+  readonly reminderNotice = signal<string | null>(null);
   async retrySession(): Promise<void> {
     await this.authService.retrySession();
     if (this.authService.isAuthenticated()) this.authService.navigateAfterLogin();
@@ -462,18 +463,29 @@ export class OnboardingComponent implements OnInit {
           const hour = parseInt(hourStr, 10) || 8;
           const minute = parseInt(minuteStr, 10) || 30;
 
-          await this.notificationService
-            .scheduleDailyHabitReminder({
+          try {
+            const result = await this.notificationService.scheduleDailyHabitReminder({
               id: 1001,
               title: 'MehrChain Reminder ✨',
               body: `Time to light your lamp: ${this.selectedHabit()}`,
               hour,
               minute,
               commitmentId: newCommitment.id,
-            })
-            .catch(() => {
-              /* A notification failure must not invalidate the saved habit. */
             });
+            if (!result.scheduled) {
+              const notice = this.notificationService.messageForStatus(result.status);
+              this.reminderNotice.set(notice);
+              this.notificationService.setPendingNotice(notice);
+            } else {
+              this.reminderNotice.set(null);
+              this.notificationService.setPendingNotice(null);
+            }
+          } catch {
+            /* A notification failure must not invalidate the saved habit. */
+            const notice = 'Habit saved. Reminder could not be scheduled.';
+            this.reminderNotice.set(notice);
+            this.notificationService.setPendingNotice(notice);
+          }
         }
       }
 

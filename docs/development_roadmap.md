@@ -163,8 +163,6 @@ English; see [contributing](../CONTRIBUTING.md).
 | [T30](roadmap/tasks/T30.md) | Check Profile V2 on Android Chrome and installed PWA | verification | Blocked | P1 |
 | [T56](roadmap/tasks/T56.md) | Verify cold-start Welcome styling on installed Android PWA | verification | Blocked | P1 |
 | [T74](roadmap/tasks/T74.md) | Isolate the signed Android 1.0.0 sign-in failure | analysis | Blocked | P0 |
-| [T75](roadmap/tasks/T75.md) | Return a safe response for unexpected API errors | bug | Ready | P0 |
-| [T76](roadmap/tasks/T76.md) | Stop reporting unscheduled web reminders as successful | bug | Ready | P0 |
 | [T77](roadmap/tasks/T77.md) | Keep unconfirmed check-ins out of confirmed progress | verification | Ready | P1 |
 | [T78](roadmap/tasks/T78.md) | Exercise the two-account Chain loop in CI | implementation | Ready | P1 |
 | [T79](roadmap/tasks/T79.md) | Document a repeatable backend exit and rollback procedure | analysis | Ready | P0 |

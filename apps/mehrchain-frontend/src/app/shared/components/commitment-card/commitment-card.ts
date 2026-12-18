@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, input, output, signal } from '@angular/core';
+import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { LucideAngularModule } from 'lucide-angular';
 import { Commitment } from '@mehrchain/shared-data';
+import { NotificationService } from '../../../core/services/notification.service';
 import { McCardComponent } from '../../ui';
 
 @Component({
@@ -11,11 +12,17 @@ import { McCardComponent } from '../../ui';
   styleUrl: './commitment-card.css',
 })
 export class CommitmentCardComponent {
+  private readonly notificationService = inject(NotificationService);
   commitment = input.required<Commitment>();
   supportersCount = input<number>(0);
   receivedHeartCount = input<number>(0);
   pending = input(false);
   stale = input(false);
+  readonly reminderLabel = computed(() => {
+    const time = this.commitment().reminderTime;
+    if (!time) return 'Off';
+    return this.notificationService.isSupported() ? time : `${time} (not scheduled on web)`;
+  });
   goalReached = computed(
     () =>
       this.commitment().totalDays !== -1 &&

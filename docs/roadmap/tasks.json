@@ -5557,12 +5557,14 @@
         {
           "id": "A1",
           "text": "No internal marker or stack in JSON. Validation responses and the 429 Retry-After header remain intact.",
-          "state": "pending"
+          "state": "pass",
+          "evidence": "docs/roadmap/evidence/t75-api-errors.md — Static 500 fallback keeps synthetic internal markers and stack out of JSON while 400 validation and 429 Retry-After responses remain intact."
         },
         {
           "id": "A2",
           "text": "Attach sanitized api errors evidence from the verification below, including the tested revision and any remaining limitations.",
-          "state": "pending"
+          "state": "pass",
+          "evidence": "docs/roadmap/evidence/t75-api-errors.md — Verified 21/21 backend suites (184 tests), 22 script tests, and production backend build at a95c06a working tree with local-only acceptance limits noted."
         }
       ],
       "verify": [
@@ -5571,8 +5573,10 @@
       "dependsOn": [],
       "issue": "https://github.com/farzad-bahadorifar/mehrchain/issues/115",
       "id": "T75",
-      "status": "Ready",
-      "evidence": [],
+      "status": "Done",
+      "evidence": [
+        "docs/roadmap/evidence/t75-api-errors.md"
+      ],
       "history": [
         {
           "date": "2026-12-18",
@@ -5583,6 +5587,21 @@
           "date": "2026-12-18",
           "event": "Issue linked",
           "evidence": "https://github.com/farzad-bahadorifar/mehrchain/issues/115"
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Verified A1",
+          "evidence": "docs/roadmap/evidence/t75-api-errors.md — Static 500 fallback keeps synthetic internal markers and stack out of JSON while 400 validation and 429 Retry-After responses remain intact."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Verified A2",
+          "evidence": "docs/roadmap/evidence/t75-api-errors.md — Verified 21/21 backend suites (184 tests), 22 script tests, and production backend build at a95c06a working tree with local-only acceptance limits noted."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Done",
+          "evidence": "docs/roadmap/evidence/t75-api-errors.md"
         }
       ]
     },
@@ -5615,12 +5634,14 @@
         {
           "id": "A1",
           "text": "No success signal for either web case. Native success still requires the scheduling call to resolve.",
-          "state": "pending"
+          "state": "pass",
+          "evidence": "docs/roadmap/evidence/t76-web-reminders.md — Non-native web granted and denied permissions never return scheduled: true; native scheduling requires granted permission and LocalNotifications.schedule resolution."
         },
         {
           "id": "A2",
           "text": "Attach sanitized web reminders evidence from the verification below, including the tested revision and any remaining limitations.",
-          "state": "pending"
+          "state": "pass",
+          "evidence": "docs/roadmap/evidence/t76-web-reminders.md — Verified 48/48 frontend test files (320 tests), 22 script tests, and AOT production frontend build at a95c06a working tree with T86/T89/T90 device limits noted."
         }
       ],
       "verify": [
@@ -5631,8 +5652,10 @@
       ],
       "issue": "https://github.com/farzad-bahadorifar/mehrchain/issues/116",
       "id": "T76",
-      "status": "Ready",
-      "evidence": [],
+      "status": "Done",
+      "evidence": [
+        "docs/roadmap/evidence/t76-web-reminders.md"
+      ],
       "history": [
         {
           "date": "2026-12-18",
@@ -5643,6 +5666,21 @@
           "date": "2026-12-18",
           "event": "Issue linked",
           "evidence": "https://github.com/farzad-bahadorifar/mehrchain/issues/116"
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Verified A1",
+          "evidence": "docs/roadmap/evidence/t76-web-reminders.md — Non-native web granted and denied permissions never return scheduled: true; native scheduling requires granted permission and LocalNotifications.schedule resolution."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Verified A2",
+          "evidence": "docs/roadmap/evidence/t76-web-reminders.md — Verified 48/48 frontend test files (320 tests), 22 script tests, and AOT production frontend build at a95c06a working tree with T86/T89/T90 device limits noted."
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Done",
+          "evidence": "docs/roadmap/evidence/t76-web-reminders.md"
         }
       ]
     },

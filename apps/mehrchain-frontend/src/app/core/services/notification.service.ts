@@ -1,10 +1,11 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, InjectionToken, inject, signal } from '@angular/core';
 import { Capacitor } from '@capacitor/core';
 import {
   LocalNotifications,
   ScheduleOptions,
   PermissionStatus,
   ActionPerformed,
+  PendingLocalNotificationSchema,
 } from '@capacitor/local-notifications';
 
 export interface HabitReminderConfig {
@@ -16,15 +17,79 @@ export interface HabitReminderConfig {
   commitmentId?: string;
 }
 
+export type ReminderScheduleStatus = 'scheduled' | 'unsupported' | 'permission-denied' | 'failed';
+
+export interface ReminderScheduleResult {
+  scheduled: boolean;
+  status: ReminderScheduleStatus;
+}
+
+export interface BrowserNotificationAdapter {
+  isSupported: () => boolean;
+  getPermission: () => NotificationPermission;
+  requestPermission: () => Promise<NotificationPermission>;
+}
+
+export interface NativeNotificationAdapter {
+  isNativePlatform: () => boolean;
+  checkPermissions: () => Promise<PermissionStatus>;
+  requestPermissions: () => Promise<PermissionStatus>;
+  schedule: (options: ScheduleOptions) => Promise<unknown>;
+  cancel: (options: { notifications: Array<{ id: number }> }) => Promise<unknown>;
+  getPending: () => Promise<{ notifications: PendingLocalNotificationSchema[] }>;
+  addActionListener: (listener: (notification: ActionPerformed) => void) => unknown;
+}
+
+export const BROWSER_NOTIFICATION_ADAPTER = new InjectionToken<BrowserNotificationAdapter>(
+  'BROWSER_NOTIFICATION_ADAPTER',
+  {
+    providedIn: 'root',
+    factory: () => ({
+      isSupported: () => typeof window !== 'undefined' && 'Notification' in window,
+      getPermission: () =>
+        typeof window !== 'undefined' && 'Notification' in window
+          ? Notification.permission
+          : 'denied',
+      requestPermission: () =>
+        typeof window !== 'undefined' && 'Notification' in window
+          ? Notification.requestPermission()
+          : Promise.resolve('denied' as NotificationPermission),
+    }),
+  },
+);
+
+export const NATIVE_NOTIFICATION_ADAPTER = new InjectionToken<NativeNotificationAdapter>(
+  'NATIVE_NOTIFICATION_ADAPTER',
+  {
+    providedIn: 'root',
+    factory: () => ({
+      isNativePlatform: () => Capacitor.isNativePlatform(),
+      checkPermissions: () => LocalNotifications.checkPermissions(),
+      requestPermissions: () => LocalNotifications.requestPermissions(),
+      schedule: (options: ScheduleOptions) => LocalNotifications.schedule(options),
+      cancel: (options: { notifications: Array<{ id: number }> }) =>
+        LocalNotifications.cancel(options),
+      getPending: () => LocalNotifications.getPending(),
+      addActionListener: (listener: (notification: ActionPerformed) => void) =>
+        LocalNotifications.addListener('localNotificationActionPerformed', listener),
+    }),
+  },
+);
+
 @Injectable({
   providedIn: 'root',
 })
 export class NotificationService {
-  readonly isSupported = signal<boolean>(Capacitor.isNativePlatform());
+  private readonly browser = inject(BROWSER_NOTIFICATION_ADAPTER);
+  private readonly native = inject(NATIVE_NOTIFICATION_ADAPTER);
+
+  readonly isSupported = signal<boolean>(this.native.isNativePlatform());
   readonly hasPermission = signal<boolean>(false);
+  readonly lastScheduleStatus = signal<ReminderScheduleStatus | null>(null);
+  private readonly pendingNoticeSignal = signal<string | null>(null);
 
   constructor() {
-    this.checkPermissions();
+    void this.checkPermissions();
     this.setupListeners();
   }
 
@@ -32,22 +97,24 @@ export class NotificationService {
    * Checks current permission status for local notifications.
    */
   async checkPermissions(): Promise<boolean> {
-    if (!Capacitor.isNativePlatform()) {
-      if ('Notification' in window) {
-        const granted = Notification.permission === 'granted';
+    if (!this.native.isNativePlatform()) {
+      if (this.browser.isSupported()) {
+        const granted = this.browser.getPermission() === 'granted';
         this.hasPermission.set(granted);
         return granted;
       }
+      this.hasPermission.set(false);
       return false;
     }
 
     try {
-      const status: PermissionStatus = await LocalNotifications.checkPermissions();
+      const status: PermissionStatus = await this.native.checkPermissions();
       const granted = status.display === 'granted';
       this.hasPermission.set(granted);
       return granted;
     } catch (err) {
       console.warn('[NotificationService] Error checking permissions:', err);
+      this.hasPermission.set(false);
       return false;
     }
   }
@@ -56,42 +123,92 @@ export class NotificationService {
    * Requests permission to display notifications from the user.
    */
   async requestPermissions(): Promise<boolean> {
-    if (!Capacitor.isNativePlatform()) {
-      if ('Notification' in window) {
-        const res = await Notification.requestPermission();
+    if (!this.native.isNativePlatform()) {
+      if (this.browser.isSupported()) {
+        const res = await this.browser.requestPermission();
         const granted = res === 'granted';
         this.hasPermission.set(granted);
         return granted;
       }
+      this.hasPermission.set(false);
       return false;
     }
 
     try {
-      const status = await LocalNotifications.requestPermissions();
+      const status = await this.native.requestPermissions();
       const granted = status.display === 'granted';
       this.hasPermission.set(granted);
       return granted;
     } catch (err) {
       console.error('[NotificationService] Error requesting permissions:', err);
+      this.hasPermission.set(false);
       return false;
     }
   }
 
+  messageForStatus(status: ReminderScheduleStatus): string | null {
+    switch (status) {
+      case 'scheduled':
+        return null;
+      case 'unsupported':
+        return 'Habit saved. Daily reminders are unavailable on web.';
+      case 'permission-denied':
+        return 'Habit saved. Enable notifications to schedule daily reminders.';
+      case 'failed':
+        return 'Habit saved. Reminder could not be scheduled.';
+    }
+  }
+
+  setPendingNotice(message: string | null): void {
+    this.pendingNoticeSignal.set(message);
+  }
+
+  consumePendingNotice(): string | null {
+    const notice = this.pendingNoticeSignal();
+    this.pendingNoticeSignal.set(null);
+    return notice;
+  }
+
   /**
-   * Schedules a daily repeating reminder for a habit on the device without requiring server or internet connection.
+   * Schedules a daily repeating reminder for a habit on supported native devices.
+   * Web/PWA environments cannot schedule background daily notifications and never report success.
    */
-  async scheduleDailyHabitReminder(config: HabitReminderConfig): Promise<boolean> {
-    const hasPerm = await this.checkPermissions();
-    if (!hasPerm) {
-      const requested = await this.requestPermissions();
-      if (!requested) {
-        console.warn('[NotificationService] Permission not granted for habit reminder');
-        return false;
+  async scheduleDailyHabitReminder(config: HabitReminderConfig): Promise<ReminderScheduleResult> {
+    if (!this.native.isNativePlatform()) {
+      if (!this.browser.isSupported()) {
+        this.hasPermission.set(false);
+        this.lastScheduleStatus.set('unsupported');
+        return { scheduled: false, status: 'unsupported' };
       }
+
+      const permission = this.browser.getPermission();
+      this.hasPermission.set(permission === 'granted');
+      const status: ReminderScheduleStatus =
+        permission === 'denied' ? 'permission-denied' : 'unsupported';
+      this.lastScheduleStatus.set(status);
+      return { scheduled: false, status };
     }
 
-    if (!Capacitor.isNativePlatform()) {
-      return true;
+    let hasPerm = false;
+    try {
+      const current = await this.native.checkPermissions();
+      hasPerm = current.display === 'granted';
+      if (!hasPerm) {
+        const requested = await this.native.requestPermissions();
+        hasPerm = requested.display === 'granted';
+      }
+      this.hasPermission.set(hasPerm);
+    } catch (err) {
+      console.error('[NotificationService] Failed to verify reminder permissions:', err);
+      this.hasPermission.set(false);
+      this.lastScheduleStatus.set('failed');
+      return { scheduled: false, status: 'failed' };
+    }
+
+    if (!hasPerm) {
+      console.warn('[NotificationService] Permission not granted for habit reminder');
+      this.lastScheduleStatus.set('permission-denied');
+      return { scheduled: false, status: 'permission-denied' };
     }
 
     try {
@@ -120,11 +237,13 @@ export class NotificationService {
         ],
       };
 
-      await LocalNotifications.schedule(options);
-      return true;
+      await this.native.schedule(options);
+      this.lastScheduleStatus.set('scheduled');
+      return { scheduled: true, status: 'scheduled' };
     } catch (err) {
       console.error('[NotificationService] Failed to schedule reminder:', err);
-      return false;
+      this.lastScheduleStatus.set('failed');
+      return { scheduled: false, status: 'failed' };
     }
   }
 
@@ -132,9 +251,9 @@ export class NotificationService {
    * Cancels a specific reminder by ID.
    */
   async cancelReminder(notificationId: number): Promise<void> {
-    if (!Capacitor.isNativePlatform()) return;
+    if (!this.native.isNativePlatform()) return;
     try {
-      await LocalNotifications.cancel({
+      await this.native.cancel({
         notifications: [{ id: notificationId }],
       });
     } catch (err) {
@@ -146,9 +265,9 @@ export class NotificationService {
    * Retrieves all pending scheduled notifications.
    */
   async getPendingReminders() {
-    if (!Capacitor.isNativePlatform()) return [];
+    if (!this.native.isNativePlatform()) return [];
     try {
-      const pending = await LocalNotifications.getPending();
+      const pending = await this.native.getPending();
       return pending.notifications;
     } catch (err) {
       console.warn('[NotificationService] Failed to get pending notifications:', err);
@@ -160,9 +279,9 @@ export class NotificationService {
    * Sets up listeners for user actions on local notifications.
    */
   private setupListeners(): void {
-    if (!Capacitor.isNativePlatform()) return;
+    if (!this.native.isNativePlatform()) return;
 
-    LocalNotifications.addListener('localNotificationActionPerformed', (notification: ActionPerformed) => {
+    this.native.addActionListener((notification: ActionPerformed) => {
       const commitmentId = notification.notification.extra?.commitmentId;
       if (commitmentId) {
         // Can navigate or highlight active commitment

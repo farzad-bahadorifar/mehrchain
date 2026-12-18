@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { LucideAngularModule } from 'lucide-angular';
 import { CommitmentService } from '../../core/services/commitment.service';
@@ -29,12 +29,14 @@ import { MeroCustomizationService } from '../../core/services/mero-customization
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })
-export class DashboardComponent {
+export class DashboardComponent implements OnInit {
+  private destroyRef = inject(DestroyRef);
   commitmentService = inject(CommitmentService);
   customization = inject(MeroCustomizationService);
   chainService = inject(ChainService);
   notificationService = inject(NotificationService);
   router = inject(Router);
+  private toastTimer?: ReturnType<typeof setTimeout>;
   saving = signal(false);
   saveError = signal<string | null>(null);
   isModalOpen = signal(false);
@@ -45,6 +47,14 @@ export class DashboardComponent {
   toastMessage = signal<string | null>(null);
   completingIds = signal<ReadonlySet<string>>(new Set());
   completionErrors = signal<Record<string, string>>({});
+
+  ngOnInit() {
+    this.destroyRef.onDestroy(() => clearTimeout(this.toastTimer));
+    const pendingNotice = this.notificationService.consumePendingNotice();
+    if (pendingNotice) {
+      this.showToast(pendingNotice);
+    }
+  }
 
   openNewCommitment() {
     this.saveError.set(null);
@@ -65,16 +75,22 @@ export class DashboardComponent {
         const hour = parseInt(hourStr, 10) || 8;
         const minute = parseInt(minuteStr, 10) || 30;
 
-        await this.notificationService
-          .scheduleDailyHabitReminder({
+        try {
+          const result = await this.notificationService.scheduleDailyHabitReminder({
             id: Math.floor(Math.random() * 100000) + 1,
             title: 'MehrChain Reminder ✨',
             body: `Time to light your lamp: ${data.title}`,
             hour,
             minute,
             commitmentId: newCommitment.id,
-          })
-          .catch(() => this.showToast('Habit saved. Reminder could not be scheduled.'));
+          });
+          if (!result.scheduled) {
+            const notice = this.notificationService.messageForStatus(result.status);
+            if (notice) this.showToast(notice);
+          }
+        } catch {
+          this.showToast('Habit saved. Reminder could not be scheduled.');
+        }
       }
     } catch (error) {
       this.saveError.set(
@@ -110,8 +126,9 @@ export class DashboardComponent {
   }
 
   private showToast(msg: string) {
+    clearTimeout(this.toastTimer);
     this.toastMessage.set(msg);
-    setTimeout(() => {
+    this.toastTimer = setTimeout(() => {
       this.toastMessage.set(null);
     }, 3200);
   }

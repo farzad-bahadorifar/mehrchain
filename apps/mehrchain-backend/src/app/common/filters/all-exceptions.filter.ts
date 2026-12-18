@@ -45,9 +45,10 @@ export class AllExceptionsFilter implements ExceptionFilter {
         errorName = resObj['error'] || exception.name;
       }
     } else if (exception instanceof Error) {
-      // Prisma or unknown runtime exceptions
+      // Prisma or unknown runtime exceptions: log diagnostics server-side only.
       this.logger.error(`Unhandled Exception: ${exception.message}`, exception.stack);
-      message = exception.message || message;
+    } else {
+      this.logger.error(`Unhandled Exception: ${String(exception)}`);
     }
 
     const payload: ErrorResponsePayload = {
