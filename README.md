@@ -8,16 +8,16 @@
 که یکی چراغِ روشن زِ هزار مُرده بهتر		که بِهْ است یک قَدِ خوش زِ هزارْ قامَتِ کوز
 <!-- PERSIAN_POEM:END -->
 
-MehrChain is an open-source, mindful growth companion designed to help people commit to positive habits, nurture mental well-being, and spark supportive human connections through small, daily intentional actions.
+MehrChain is an open-source daily habit tracker. Check in on your own or link a habit with a friend. You can each choose a different habit and acknowledge each other’s progress with a heart.
 
-- 🌐 **Landing Page:** [farzad-bahadorifar.github.io/mehrchain](https://farzad-bahadorifar.github.io/mehrchain/ "null")
+- 🌐 **Landing Page:** [farzad-bahadorifar.github.io/mehrchain](https://farzad-bahadorifar.github.io/mehrchain/)
     
-- 📱 **Web App (PWA):** [mehrchain.pages.dev](https://mehrchain.pages.dev/ "null")
+- 📱 **Web App (PWA):** [mehrchain.pages.dev](https://mehrchain.pages.dev/)
     
-- 📦 **Android APK:** [Release history](https://github.com/farzad-bahadorifar/mehrchain/releases/latest). Promotion of 1.0.0 paused after a November 30, 2026 sign-in failure report. Use the [Web PWA](https://mehrchain.pages.dev/) pending device verification.
+- **Android:** Use the [web app](https://mehrchain.pages.dev/) in Chrome or install it as a PWA. Promotion of the [signed 1.0.0 APK](https://github.com/farzad-bahadorifar/mehrchain/releases/tag/v1.0.0) is paused after a sign-in failure reported on November 30, 2026. The cause remains unconfirmed.
     
 
-> **Development status:** See the [active roadmap](docs/development_roadmap.md "null"), [task evidence](docs/roadmap/completed.md "null"), and source version metadata. Local checks, deployment, and real-device acceptance are tracked separately.
+> **Development status:** See the [active roadmap](docs/development_roadmap.md), [task evidence](docs/roadmap/completed.md), and source version metadata. Local checks, deployment, and real-device acceptance are tracked separately.
 
 [Version metadata](app-version.json)
 
@@ -31,10 +31,10 @@ We are actively looking for:
     
 2. **Infrastructure Sponsors:** Support with domain registration, transactional email (Resend), or cloud credits to help transition MehrChain from free-tier hosting (`github.io` & `pages.dev`) to a full global launch.
     
-3. **Open-Source Contributors:** Frontend (Angular 21), Backend (NestJS 11), and UI/UX contributors to pick up scoped, atomic tasks from our [active roadmap](docs/development_roadmap.md "null") after checking the blockers on each card.
+3. **Open-Source Contributors:** Frontend (Angular 21), Backend (NestJS 11), and UI/UX contributors to pick up scoped, atomic tasks from our [active roadmap](docs/development_roadmap.md) after checking the blockers on each card.
     
 
-💬 **Interested in partnering or helping out?** Reach out via [GitHub Issues](https://github.com/farzad-bahadorifar/mehrchain/issues "null") or connect with the founder on X/Threads.
+💬 **Interested in partnering or helping out?** Reach out via [GitHub Issues](https://github.com/farzad-bahadorifar/mehrchain/issues) or connect with the founder on X/Threads.
 
 ## 🌟 Our Philosophy
 
@@ -42,34 +42,36 @@ MehrChain bridges **mindful well-being** with **habit formation mechanics** and 
 
 - **Be the Spark:** Inspired by Rumi's timeless wisdom, true transformation starts from within. Light your own lamp first before brightening the world.
     
-- **Quiet Accountability:** No toxic leaderboards, punitive streak resets, or social media show-off feeds. Your chain partner sees your consistency and quietly cheers you on.
+- **Quiet accountability:** Invite a partner without a public feed. A missed day can reset your streak.
     
-- **Completion-First Support:** Show up for yourself first—complete your own daily commitment to unlock sending supportive hearts to your chain (`D-008`).
+- **Completion-first support:** A partner’s completed step appears in Show Up. You can acknowledge it with a heart, including the following morning (`D-008`).
     
 - **Planned Journey Memories:** The approved designs cover solo and shared experiences, including past Endless attempts (`D-009`).
     
-- **Mindful Companion:** **Mero** is your gentle companion that celebrates every spark, waits patiently when you are away, and unlocks custom aura colors after 21 consecutive days (`D-001`).
+- **Mero:** Check in for the same habit on 21 consecutive days to unlock your first custom glow color (`D-001`).
     
 - **Kindness First:** The word _"Mehr"_ means kindness and love in Persian. MehrChain is built on empathy, self-compassion, and giving back.
     
 
 ## Before Contributing
 
-Read [the active roadmap](docs/development_roadmap.md "null"), [decision memory](docs/roadmap/context.md "null"), and [CONTRIBUTING.md](CONTRIBUTING.md "null") before development. Use English for all project-authored development material, issue/PR text, and UI copy; keep the original Persian poem at the top of this file unchanged.
+Read [the active roadmap](docs/development_roadmap.md), [decision memory](docs/roadmap/context.md), and [CONTRIBUTING.md](CONTRIBUTING.md) before development. Use English for all project-authored development material, issue/PR text, and UI copy; keep the original Persian poem at the top of this file unchanged.
 
 ## 🌟 Key Capabilities
 
-- **⚡ One-Tap Spark:** Energized habit completion with glow pulse animation, instant local feedback, and chain notifications.
+- **Daily check-ins:** Mark a habit complete on the day you do it. Yesterday logging and undo are not available.
     
-- **♾️ Endless Commitments & Finite Experiences:** Commit to lifetime habits (`totalDays = -1`) or structured experiences, with dedicated solo and shared memory archives.
+- **Goals and Endless habits:** An unfinished habit moves to the archive after two full missed days. Restore it in Journey to keep your history and start a fresh streak.
     
-- **🔗 The Silent Chain:** Link habits with friends via invite links or QR codes featuring intelligent states (_Completed, Waiting, Resting, Fading, Journey Complete_), mutual heart reactions, and anti-spam gentle nudges.
+- **One-to-one Chains:** Share an invitation from Connect and send hearts in Show Up. Archiving a linked habit ends the connection. Reconnecting requires a new invitation.
     
-- **🏆 V2 Profile, Badges & Custom Glow:** Scoped V2 interface tokens (`T26`–`T28`) with dedicated Account, Badges, Colors, and Appearance routes, plus a 21-day streak custom aura color unlock.
+- **Profile:** Manage your account, badges, colors and appearance.
     
-- **📱 Offline-First Engine:** Optimistic updates in `localStorage` with background synchronization to the NestJS API when network connectivity resumes.
+- **Offline limits:** The PWA can display cached information. Account check-ins need server confirmation. Reconnect and refresh to check whether a step was saved before retrying. Sending hearts also requires a connection.
     
-- **🔐 Seamless Authentication:** 1-click Google OAuth / ID token login, stateless JWTs, and 6-digit email OTP verification.
+- **Reminders:** The web app can request notification permission but does not schedule daily reminders. The Android app uses local notifications. Delivery on a specific device requires verification.
+
+- **Sign-in:** Public email verification and password reset delivery remain blocked pending a verified sender and configuration ([D-002](docs/roadmap/context.md#d-002)).
     
 - **🌐 Cloudflare API Proxy:** Built-in edge proxying (`/api/*`) on Cloudflare Pages Functions.
     
@@ -127,13 +129,7 @@ Docker build, runtime settings, and deployment checks.
 
 ## 🗺️ Roadmap & Active Workstreams
 
-Instead of vague milestones, MehrChain tracks every change as an atomic, verifiable task card in the [**Active Roadmap**](docs/development_roadmap.md).
-
-| Card | Status | What is needed |
-| --- | --- | --- |
-| [T29 · Username verification](docs/roadmap/tasks/T29.md) | Blocked · P1 | Authorized disposable production account for save and removal checks after the Deplexo cutover. |
-| [T30 · Profile V2](docs/roadmap/tasks/T30.md) | Blocked · P1 | Named Android phone, candidate build and test account for Chrome and installed PWA checks. |
-| [T56 · Welcome cold start](docs/roadmap/tasks/T56.md) | Blocked · P1 | Android phone and verified T55 build for five fresh launches and five restarts. |
+Use the [active roadmap](docs/development_roadmap.md) for current priorities, dependencies and blockers. The [task registry](docs/roadmap/tasks.json) drives the generated cards. Design approval, implementation and release verification are separate outcomes.
 
 See the [completed ledger](docs/roadmap/completed.md) for T33–T53 and the [dropped ledger](docs/roadmap/dropped.md) for T31. T35–T40 cover contracts and wireframes. The full Memories experience remains planned.
 
@@ -141,17 +137,17 @@ See the [completed ledger](docs/roadmap/completed.md) for T33–T53 and the [dro
 
 - 📐 [**Development Roadmap**](docs/development_roadmap.md) — Current task registry, review gates, release dependencies, and linked historical evidence.
     
-- 🧭 [**Decisions & Known Constraints**](docs/roadmap/context.md "null") — Dated reasons (`D-001` to `D-012`), known blockers, work not to repeat, and explicit reopening conditions.
+- 🧭 [**Decisions & Known Constraints**](docs/roadmap/context.md) — Dated reasons (`D-001` to `D-012`), known blockers, work not to repeat, and explicit reopening conditions.
     
-- 🔭 [**Product Direction**](docs/roadmap/direction.md "null") — Why the product evolved this way, near-term outcomes, and future unknowns.
+- 🔭 [**Product Direction**](docs/roadmap/direction.md) — Why the product evolved this way, near-term outcomes, and future unknowns.
     
-- ✅ [**Completed Ledger**](docs/roadmap/completed.md "null") — Exact completed outcomes and verification evidence outside the active queue.
+- ✅ [**Completed Ledger**](docs/roadmap/completed.md) — Exact completed outcomes and verification evidence outside the active queue.
     
-- 🎨 [**Wireframe Delivery Contract**](docs/ui_ux_discovery_plan.md "null") — Clickable previews and design system rules.
+- 🎨 [**Wireframe Delivery Contract**](docs/ui_ux_discovery_plan.md) — Clickable previews and design system rules.
     
-- 🔗 [**Chain Feature Specification**](docs/chain_feature_spec.md "null") — Architecture, state machine, and data models for Chain.
+- 🔗 [**Chain Feature Specification**](docs/chain_feature_spec.md) — Architecture, state machine, and data models for Chain.
     
-- 🤖 [**AI Context & Rules**](GEMINI.md "null") — Monorepo rules and task lifecycle protocols.
+- [**Contributor instructions**](AGENTS.md) and [task workflow](docs/roadmap/workflow.md) — task lifecycle, evidence and review gates.
     
 
 ## 🚀 Quick Start
@@ -162,7 +158,7 @@ See the [completed ledger](docs/roadmap/completed.md) for T33–T53 and the [dro
     
 - **npm:** 10.x or higher
     
-- **Database:** PostgreSQL (local instance or free [Neon](https://neon.tech/ "null") cloud database)
+- **Database:** PostgreSQL (local instance or free [Neon](https://neon.tech/) cloud database)
     
 
 ### 1. Clone & Install
@@ -170,7 +166,7 @@ See the [completed ledger](docs/roadmap/completed.md) for T33–T53 and the [dro
 ```
 git clone https://github.com/farzad-bahadorifar/mehrchain.git
 cd mehrchain
-npm install
+npm ci --legacy-peer-deps
 ```
 
 ### 2. Environment Configuration
@@ -183,11 +179,11 @@ JWT_SECRET="your-development-jwt-secret"
 PORT=3000
 ```
 
-### 3. Initialize Database
+### 3. Initialize an empty, disposable development database
 
 ```
 npx prisma generate --schema=apps/mehrchain-backend/prisma/schema.prisma
-npx prisma migrate dev --schema=apps/mehrchain-backend/prisma/schema.prisma
+node scripts/release-migrate.cjs deploy
 ```
 
 ### 4. Run Development Servers
@@ -217,6 +213,7 @@ npm run build
 
 ### 6. Build Mobile / Android
 
+These commands sync the web build and open Android Studio. For signed builds, see the [release workflow](.github/workflows/build-apk.yml). Version 1.0.0 installs alongside RC3 under `com.mehrchain.mobile`. Sign in again for synced data. Keep RC3 installed to preserve local-only habits.
 ```
 npm run mobile:build
 npx cap open android
@@ -224,4 +221,4 @@ npx cap open android
 
 ## 📄 License
 
-This project is licensed under the [MIT License](LICENSE "null").
+This project is licensed under the [MIT License](LICENSE).
