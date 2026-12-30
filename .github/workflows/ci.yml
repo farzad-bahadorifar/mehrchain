@@ -44,7 +44,11 @@ jobs:
         run: node --test scripts/pages-api.test.mjs
 
   backend-container:
-    name: Backend container smoke
+    name: Backend container smoke${{ matrix.suffix }}
+    strategy:
+      fail-fast: false
+      matrix:
+        suffix: ['', ' (clean Chain repeat)']
     runs-on: ubuntu-latest
     env:
       DATABASE_URL: postgresql://postgres:container-fixture@127.0.0.1:15432/mehrchain
@@ -72,6 +76,18 @@ jobs:
             -e JWT_SECRET=container-smoke-test-fixture mehrchain-backend:smoke
           curl --fail-with-body --show-error --silent --retry 20 --retry-connrefused \
             --retry-delay 1 --max-time 5 http://localhost:3000/api/version | jq -e --arg sha "$GITHUB_SHA" '.revision == $sha'
+      - name: Verify two-account Chain persistence and replay
+        shell: bash
+        run: |
+          set -eo pipefail
+          docker run -d --name chain-api --network host -e DATABASE_URL -e PORT=3002 \
+            -e JWT_SECRET="$(openssl rand -hex 32)" mehrchain-backend:smoke
+          curl --fail --silent --show-error --retry 20 --retry-connrefused --retry-delay 1 \
+            --max-time 5 http://127.0.0.1:3002/api/version > /dev/null
+          docker exec -i chain-api node < apps/mehrchain-backend-e2e/src/mehrchain-backend/chain.integration.cjs \
+            | tee "$RUNNER_TEMP/chain-result"
+          grep -Fx 'Chain integration passed: 55 checks' "$RUNNER_TEMP/chain-result"
+          docker stop chain-api
       - name: Verify the auth endpoint is reachable
         run: |
           code=$(curl --show-error --silent --max-time 10 --output /dev/null --write-out '%{http_code}' \

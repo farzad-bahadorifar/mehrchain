@@ -5805,12 +5805,14 @@
         {
           "id": "A1",
           "text": "No card before completion. One card and one received heart survive reload and replay. A missing assertion fails CI.",
-          "state": "pending"
+          "state": "pass",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t78.md (CI 52806803067, both clean jobs passed on PR head 33c7c37)"
         },
         {
           "id": "A2",
           "text": "Attach sanitized chain e2e evidence from the verification below, including the tested revision and any remaining limitations.",
-          "state": "pending"
+          "state": "pass",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t78.md (CI 52806803067, both clean jobs passed on PR head 33c7c37)"
         }
       ],
       "verify": [
@@ -5823,8 +5825,10 @@
       ],
       "issue": "https://github.com/farzad-bahadorifar/mehrchain/issues/118",
       "id": "T78",
-      "status": "Ready",
-      "evidence": [],
+      "status": "Done",
+      "evidence": [
+        "docs/roadmap/evidence/2026-12-30-t78.md"
+      ],
       "history": [
         {
           "date": "2026-12-18",
@@ -5835,6 +5839,26 @@
           "date": "2026-12-18",
           "event": "Issue linked",
           "evidence": "https://github.com/farzad-bahadorifar/mehrchain/issues/118"
+        },
+        {
+          "date": "2026-12-30",
+          "event": "InProgress",
+          "evidence": "Status updated"
+        },
+        {
+          "date": "2026-12-30",
+          "event": "Verified A1",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t78.md (CI 52806803067, both clean jobs passed on PR head 33c7c37)"
+        },
+        {
+          "date": "2026-12-30",
+          "event": "Verified A2",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t78.md (CI 52806803067, both clean jobs passed on PR head 33c7c37)"
+        },
+        {
+          "date": "2026-12-30",
+          "event": "Done",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t78.md"
         }
       ]
     },
