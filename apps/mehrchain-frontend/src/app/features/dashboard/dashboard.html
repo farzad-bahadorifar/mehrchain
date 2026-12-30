@@ -51,7 +51,7 @@
           [receivedHeartCount]="chainService.getReceivedHeartCount(c.id)"
           [pending]="completingIds().has(c.id) || (removing() && deletingCommitment()?.id === c.id)"
           [stale]="commitmentService.isStale()"
-          [errorMessage]="completionErrors()[c.id] || null"
+          [errorMessage]="errorFor(c)"
           (onComplete)="handleComplete($event)"
           (onDelete)="promptDelete($event)"
           (onArchive)="handleArchive($event)"
