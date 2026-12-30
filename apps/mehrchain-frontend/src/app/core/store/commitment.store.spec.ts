@@ -24,6 +24,64 @@ describe('CommitmentStore (@ngrx/signals)', () => {
     localStorage.clear();
   });
 
+  it.each(['late', 'lost', 'rejected'])('reconciles a %s check-in without replay', async (mode) => {
+    localStorage.setItem('mehrchain_auth_token_v1', 'remote_jwt');
+    store.loadForUser('owner');
+    const calendar = (day: number) => ({
+      timeZone: 'UTC',
+      currentDayKey: '2026-12-' + day,
+      serverNow: '2026-12-' + day + 'T12:00:00Z',
+      nextDayAt: '2026-12-' + (day + 1) + 'T00:00:00Z',
+    });
+    const sync = async (day: number, count: number) => {
+      const refresh = store.syncWithBackend();
+      httpMock
+        .expectOne((r) => r.url.endsWith('/commitments/sync'))
+        .flush({
+          calendar: calendar(day),
+          commitments: [
+            {
+              id: 'walk',
+              currentDay: count,
+              currentStreak: count,
+              isCompletedToday: day === 28 && count === 1,
+              calendar: calendar(day),
+            },
+          ],
+        });
+      await refresh;
+    };
+    await sync(28, 0);
+    const pending = store.completeCommitment('walk');
+    expect(store.completeCommitment('walk')).toBe(pending);
+    const write = httpMock.expectOne(
+      (r) => r.method === 'PATCH' && r.url.endsWith('/walk/complete'),
+    );
+    expect(store.commitments()[0].isCompletedToday).toBe(false);
+    if (mode === 'late') {
+      await sync(29, 1);
+      write.flush({
+        id: 'walk',
+        currentDay: 1,
+        currentStreak: 1,
+        isCompletedToday: true,
+        calendar: calendar(28),
+      });
+      await pending;
+      expect(store.calendar()?.currentDayKey).toBe('2026-12-29');
+      expect(store.commitments()[0].isCompletedToday).toBe(false);
+    } else {
+      const failure = expect(pending).rejects.toBeTruthy();
+      write.flush(null, { status: mode === 'lost' ? 504 : 500, statusText: 'Failure' });
+      await failure;
+      expect(store.commitments()[0].currentDay).toBe(0);
+      await sync(28, mode === 'lost' ? 1 : 0);
+      expect(store.commitments()[0].isCompletedToday).toBe(mode === 'lost');
+    }
+    expect(store.commitments()[0].currentStreak).toBe(mode === 'rejected' ? 0 : 1);
+    store.resetState();
+  });
+
   it('should initialize with empty state and no active user', () => {
     expect(store.commitments()).toEqual([]);
     expect(store.hasAnyCommitment()).toBe(false);
