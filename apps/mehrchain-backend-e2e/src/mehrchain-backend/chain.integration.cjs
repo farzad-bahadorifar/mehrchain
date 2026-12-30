@@ -64,6 +64,13 @@ async function run() {
   check(a !== b, 'independent sessions');
   await request(null, 'chain/connections', undefined, 401);
 
+  const username = 'walker_test';
+  const availability = 'auth/username-availability?username=' + username;
+  check((await request(a, availability)).available === true, 'available username');
+  await request(a, 'auth/username', { username }, 200, 'PATCH');
+  check((await request(a, 'auth/me')).username === username, 'saved username');
+  check((await request(b, availability)).available === false, 'reserved for owner');
+
   const habit = { category: 'health', totalDays: 21, isPublic: true };
   const walk = await request(a, 'commitments', { ...habit, title: 'Walk', why: 'Private motive' });
   const read = await request(b, 'commitments', { ...habit, title: 'Read' });
@@ -82,13 +89,20 @@ async function run() {
   await request(b, heart, { completionId: randomUUID() }, 400);
   check(await db.commitmentLog.count() === 0 && await db.chainHeart.count() === 0, 'no early writes');
 
-  await request(a, complete, { note: 'Private note' }, 200, 'PATCH');
-  await request(a, complete, { note: 'Private note' }, 200, 'PATCH');
+  // Ignore both results, then retry explicitly after the writes have settled.
+  const submit = () => request(a, complete, { note: 'Private note' }, 200, 'PATCH');
+  await Promise.all([submit(), submit()]);
+  await submit();
+  const stored = await db.commitment.findUniqueOrThrow({ where: { id: walk.id } });
+  const logs = await db.commitmentLog.findMany();
+  check(stored.currentDay === 1 && stored.currentStreak === 1, 'one stored streak step');
+  check(logs.length === 1 && logs[0].commitmentId === walk.id && !!logs[0].dayKey,
+    'one dated log');
   const activity = await connection(b);
   check(activity.supportCards.length === 1 && !JSON.stringify(activity).includes('Private note'),
     'one card without private notes');
   const [card] = activity.supportCards;
-  check(card.sentAt === null && !card.allowanceUsed, 'available for support');
+  check(card.completionId === logs[0].id && card.sentAt === null && !card.allowanceUsed, 'available for support');
   const payload = { completionId: card.completionId };
   await request(a, heart, payload, 404);
   check(await db.chainHeart.count() === 0, 'foreign connection cannot send');

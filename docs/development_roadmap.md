@@ -174,7 +174,8 @@ English; see [contributing](../CONTRIBUTING.md).
 | [T88](roadmap/tasks/T88.md) | Review a themed habit picker for both invitation paths | analysis | Blocked | P2 |
 | [T89](roadmap/tasks/T89.md) | Deliver an opted-in daily web reminder with the app closed | implementation | Blocked | P1 |
 | [T90](roadmap/tasks/T90.md) | Verify Android daily reminders while the app is closed | verification | Blocked | P1 |
+| [T93](roadmap/tasks/T93.md) | Verify one durable Chain completion across replay and synthetic recovery | verification | InProgress | P1 |
 
-Updated: 2026-12-30, Asia/Tehran. Next ID: T93.
+Updated: 2026-12-30, Asia/Tehran. Next ID: T94.
 
 This table is generated; [tasks.json](roadmap/tasks.json) owns task status.
