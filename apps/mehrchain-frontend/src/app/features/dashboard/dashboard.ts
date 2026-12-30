@@ -14,6 +14,11 @@ import { MeroComponent } from '../../shared/components/mero/mero';
 import { HabitCardSkeletonComponent } from '../../shared/components/skeletons';
 import { MeroCustomizationService } from '../../core/services/mero-customization.service';
 
+type HabitError = {
+  userId: string | null;
+  message: string;
+} & ({ action: 'complete'; day: string | undefined } | { action: 'continue' });
+
 @Component({
   selector: 'app-dashboard',
   imports: [
@@ -46,7 +51,19 @@ export class DashboardComponent implements OnInit {
   editingCommitment = signal<Commitment | null>(null);
   toastMessage = signal<string | null>(null);
   completingIds = signal<ReadonlySet<string>>(new Set());
-  completionErrors = signal<Record<string, string>>({});
+  private readonly habitErrors = signal<Record<string, HabitError | undefined>>({});
+
+  errorFor(habit: Commitment): string | null {
+    const error = this.habitErrors()[habit.id];
+    if (!error || error.userId !== this.commitmentService.activeUserId()) return null;
+    // A late rejection can arrive after sync has already confirmed the check-in.
+    if (
+      error.action === 'complete' &&
+      (habit.isCompletedToday || error.day !== this.commitmentService.calendar()?.currentDayKey)
+    )
+      return null;
+    return error.message;
+  }
 
   ngOnInit() {
     this.destroyRef.onDestroy(() => clearTimeout(this.toastTimer));
@@ -104,17 +121,20 @@ export class DashboardComponent implements OnInit {
   async handleComplete(id: string) {
     if (this.completingIds().has(id)) return;
     this.completingIds.update((ids) => new Set([...ids, id]));
-    this.completionErrors.update((errors) => {
-      const next = { ...errors };
-      delete next[id];
-      return next;
-    });
+    const userId = this.commitmentService.activeUserId();
+    const day = this.commitmentService.calendar()?.currentDayKey;
+    this.habitErrors.update((errors) => ({ ...errors, [id]: undefined }));
     try {
       await this.commitmentService.completeCommitment(id);
     } catch (error) {
-      this.completionErrors.update((errors) => ({
+      this.habitErrors.update((errors) => ({
         ...errors,
-        [id]: error instanceof Error ? error.message : 'Could not save completion. Try again.',
+        [id]: {
+          action: 'complete',
+          userId,
+          day,
+          message: error instanceof Error ? error.message : 'Could not save completion. Try again.',
+        },
       }));
     } finally {
       this.completingIds.update((ids) => {
@@ -193,13 +213,18 @@ export class DashboardComponent implements OnInit {
   async handleContinue(id: string) {
     if (this.completingIds().has(id)) return;
     this.completingIds.update((ids) => new Set([...ids, id]));
-    this.completionErrors.update((errors) => ({ ...errors, [id]: '' }));
+    const userId = this.commitmentService.activeUserId();
+    this.habitErrors.update((errors) => ({ ...errors, [id]: undefined }));
     try {
       await this.commitmentService.updateCommitment(id, { totalDays: -1 });
     } catch (error) {
-      this.completionErrors.update((errors) => ({
+      this.habitErrors.update((errors) => ({
         ...errors,
-        [id]: error instanceof Error ? error.message : 'Could not continue habit. Try again.',
+        [id]: {
+          action: 'continue',
+          userId,
+          message: error instanceof Error ? error.message : 'Could not continue habit. Try again.',
+        },
       }));
     } finally {
       this.completingIds.update((ids) => {
