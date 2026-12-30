@@ -53,6 +53,7 @@ Only the stated deliverable is Done. A local-code task does not claim deployment
 - [T76 — Stop reporting unscheduled web reminders as successful](tasks/T76.md): A granted browser permission alone must never produce a successful daily schedule result.
 - [T77 — Keep unconfirmed check-ins out of confirmed progress](tasks/T77.md): Prove the account flow handles rejected and lost responses without phantom or duplicate completions.
 - [T78 — Exercise the two-account Chain loop in CI](tasks/T78.md): A clean CI job verifies persistence of a supported completion between two separate accounts.
+- [T79 — Document a repeatable backend exit and rollback procedure](tasks/T79.md): Produce a deployment checklist keeping the Pages API stable when replacing Deplexo.
 - [T91 — Clear obsolete check-in errors after account sync](tasks/T91.md): On a mounted Dashboard, a confirmed check-in or a new account day supersedes the old check-in error for that habit.
 
 Earlier implementation/acceptance records remain in [legacy disposition](legacy.md) and linked history.
