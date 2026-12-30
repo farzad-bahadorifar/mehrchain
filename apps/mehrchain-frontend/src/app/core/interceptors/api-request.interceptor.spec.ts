@@ -28,19 +28,22 @@ describe('API request deadline', () => {
     vi.useRealTimers();
   });
 
-  it('ends a stalled write after Sent without replaying or confirming it', () => {
-    const error = vi.fn();
-    const next = vi.fn();
-    const url = `${environment.apiUrl}/commitments`;
-    http.post(url, { title: 'Kept draft' }).subscribe({ error, next });
-    const request = requests.expectOne(url);
-    vi.advanceTimersByTime(90000);
-    expect(request.cancelled).toBe(true);
-    expect(next).not.toHaveBeenCalled();
-    expect(error.mock.calls[0][0].message).toContain('Refresh to check before retrying');
-    expect(tracking.finishRequest).toHaveBeenCalledTimes(1);
-    requests.expectNone(url);
-  });
+  it.each(['commitments', 'auth/login'])(
+    'ends a stalled %s write without replaying or confirming it',
+    (route) => {
+      const error = vi.fn();
+      const next = vi.fn();
+      const url = `${environment.apiUrl}/${route}`;
+      http.post(url, { title: 'Kept draft' }).subscribe({ error, next });
+      const request = requests.expectOne(url);
+      vi.advanceTimersByTime(90000);
+      expect(request.cancelled).toBe(true);
+      expect(next).not.toHaveBeenCalled();
+      expect(error.mock.calls[0][0].message).toContain('Refresh to check before retrying');
+      expect(tracking.finishRequest).toHaveBeenCalledTimes(1);
+      requests.expectNone(url);
+    },
+  );
 
   it('finishes tracking on explicit cancellation', () => {
     const subscription = http.get(`${environment.apiUrl}/auth/me`).subscribe();

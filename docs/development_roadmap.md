@@ -175,6 +175,6 @@ English; see [contributing](../CONTRIBUTING.md).
 | [T89](roadmap/tasks/T89.md) | Deliver an opted-in daily web reminder with the app closed | implementation | Blocked | P1 |
 | [T90](roadmap/tasks/T90.md) | Verify Android daily reminders while the app is closed | verification | Blocked | P1 |
 
-Updated: 2026-12-30, Asia/Tehran. Next ID: T92.
+Updated: 2026-12-30, Asia/Tehran. Next ID: T93.
 
 This table is generated; [tasks.json](roadmap/tasks.json) owns task status.

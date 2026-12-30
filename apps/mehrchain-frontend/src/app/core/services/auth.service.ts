@@ -349,13 +349,7 @@ export class AuthService {
         this.http.post<AuthResponse>(`${this.API_URL}/verify-email`, payload),
       );
 
-      localStorage.setItem(this.AUTH_KEY, JSON.stringify(res.user));
-      localStorage.setItem(this.TOKEN_KEY, res.accessToken);
-
-      this.currentUserSignal.set(res.user);
-      this.commitmentStore.loadForUser(res.user.id);
-      void this.commitmentStore.syncWithBackend();
-      return res.user;
+      return this.activateRemoteSession(res);
     } catch (err: any) {
       if (this.isNetworkError(err)) {
         if (foundLocal) {
@@ -438,8 +432,37 @@ export class AuthService {
   }
 
   /**
-   * Authenticates with Google ID token.
+   * Publish a remote identity only after both session writes succeed.
    */
+  private activateRemoteSession(response: AuthResponse): UserProfile {
+    const { user, accessToken } = response ?? {};
+    if (
+      typeof user?.id !== 'string' ||
+      !user.id.trim() ||
+      typeof accessToken !== 'string' ||
+      !accessToken.trim()
+    ) {
+      throw new Error('Incomplete sign-in response. Please try again.');
+    }
+
+    const profile = JSON.stringify(user);
+    const previousToken = this.getToken();
+    localStorage.setItem(this.TOKEN_KEY, accessToken);
+    try {
+      localStorage.setItem(this.AUTH_KEY, profile);
+    } catch (error) {
+      // A rejected storage write leaves the previous profile intact.
+      if (previousToken === null) localStorage.removeItem(this.TOKEN_KEY);
+      else localStorage.setItem(this.TOKEN_KEY, previousToken);
+      throw error;
+    }
+
+    this.currentUserSignal.set(user);
+    this.commitmentStore.loadForUser(user.id);
+    void this.commitmentStore.syncWithBackend();
+    return user;
+  }
+
   async googleLogin(idToken: string): Promise<UserProfile> {
     try {
       const res = await firstValueFrom(
@@ -449,13 +472,7 @@ export class AuthService {
         }),
       );
 
-      localStorage.setItem(this.AUTH_KEY, JSON.stringify(res.user));
-      localStorage.setItem(this.TOKEN_KEY, res.accessToken);
-
-      this.currentUserSignal.set(res.user);
-      this.commitmentStore.loadForUser(res.user.id);
-      void this.commitmentStore.syncWithBackend();
-      return res.user;
+      return this.activateRemoteSession(res);
     } catch (err: any) {
       if (this.isNetworkError(err)) {
         throw new Error(
@@ -513,13 +530,7 @@ export class AuthService {
         this.http.post<AuthResponse>(`${this.API_URL}/login`, payload),
       );
 
-      localStorage.setItem(this.AUTH_KEY, JSON.stringify(res.user));
-      localStorage.setItem(this.TOKEN_KEY, res.accessToken);
-
-      this.currentUserSignal.set(res.user);
-      this.commitmentStore.loadForUser(res.user.id);
-      void this.commitmentStore.syncWithBackend();
-      return res.user;
+      return this.activateRemoteSession(res);
     } catch (err: any) {
       if (this.isNetworkError(err)) {
         throw new Error(
