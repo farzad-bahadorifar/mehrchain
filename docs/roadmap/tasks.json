@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updated": "2026-12-18",
-  "lastId": 90,
+  "updated": "2026-12-30",
+  "lastId": 91,
   "tasks": [
     {
       "id": "T20",
@@ -5718,7 +5718,8 @@
         {
           "id": "A2",
           "text": "Attach sanitized habit sync evidence from the verification below, including the tested revision and any remaining limitations.",
-          "state": "pending"
+          "state": "pass",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t77.md (local method-level matrix and limits)"
         }
       ],
       "verify": [
@@ -5727,7 +5728,7 @@
       "dependsOn": [],
       "issue": "https://github.com/farzad-bahadorifar/mehrchain/issues/117",
       "id": "T77",
-      "status": "Ready",
+      "status": "Blocked",
       "evidence": [],
       "history": [
         {
@@ -5739,8 +5740,24 @@
           "date": "2026-12-18",
           "event": "Issue linked",
           "evidence": "https://github.com/farzad-bahadorifar/mehrchain/issues/117"
+        },
+        {
+          "date": "2026-12-30",
+          "event": "InProgress",
+          "evidence": "Status updated"
+        },
+        {
+          "date": "2026-12-30",
+          "event": "Verified A2",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t77.md (local method-level matrix and limits)"
+        },
+        {
+          "date": "2026-12-30",
+          "event": "Blocked",
+          "evidence": "T91: stale check-in errors survive sync. Fix T91 and repeat the isolated T77 matrix with rendered UI before clearance."
         }
-      ]
+      ],
+      "blockedReason": "T91: stale check-in errors survive sync. Fix T91 and repeat the isolated T77 matrix with rendered UI before clearance."
     },
     {
       "title": "Exercise the two-account Chain loop in CI",
@@ -6639,6 +6656,66 @@
         }
       ],
       "blockedReason": "Requires T86 and a named Android phone."
+    },
+    {
+      "title": "Clear obsolete check-in errors after account sync",
+      "type": "bug",
+      "area": "habit-sync",
+      "priority": "P1",
+      "goal": "On a mounted Dashboard, a confirmed check-in or a new account day supersedes the old check-in error for that habit.",
+      "scope": [
+        "Reconcile check-in feedback with confirmed state and account date."
+      ],
+      "outOfScope": [
+        "Write replay, offline queues, date correction, unrelated edit or goal errors."
+      ],
+      "inputs": [
+        "T77: docs/roadmap/evidence/2026-12-30-t77.md",
+        "apps/mehrchain-frontend/src/app/features/dashboard/dashboard.ts and dashboard.html",
+        "apps/mehrchain-frontend/src/app/shared/components/commitment-card/commitment-card.html"
+      ],
+      "contextRefs": [
+        "D-007",
+        "D-008",
+        "D-009"
+      ],
+      "steps": [
+        "Drop the response after commit, then sync without remounting. Observe completionErrors alongside confirmed state.",
+        "Scope error lifetime to the relevant account, habit, action and day. Cover late failures after newer sync.",
+        "Repeat T77 with an isolated rendered Dashboard and disposable account data."
+      ],
+      "acceptance": [
+        {
+          "id": "A1",
+          "text": "Same-day confirmation clears stale failure feedback. Next-day sync shows a fresh action without replay or yesterday's error.",
+          "state": "pending"
+        },
+        {
+          "id": "A2",
+          "text": "Automated regression tests retain genuine same-day rejection feedback and unrelated errors, including out-of-order replies.",
+          "state": "pending"
+        }
+      ],
+      "verify": [
+        "Run Dashboard tests and repeat the T77 matrix. Check visible text, alert association, log keys, streak and support counts before and after sync."
+      ],
+      "dependsOn": [],
+      "issue": null,
+      "id": "T91",
+      "status": "InProgress",
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-30",
+          "event": "Ready",
+          "evidence": "Explicit task definition supplied."
+        },
+        {
+          "date": "2026-12-30",
+          "event": "InProgress",
+          "evidence": "Status updated"
+        }
+      ]
     }
   ]
 }
