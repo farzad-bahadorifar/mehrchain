@@ -5823,7 +5823,7 @@
       ],
       "issue": "https://github.com/farzad-bahadorifar/mehrchain/issues/118",
       "id": "T78",
-      "status": "Ready",
+      "status": "InProgress",
       "evidence": [],
       "history": [
         {
@@ -5835,6 +5835,11 @@
           "date": "2026-12-18",
           "event": "Issue linked",
           "evidence": "https://github.com/farzad-bahadorifar/mehrchain/issues/118"
+        },
+        {
+          "date": "2026-12-30",
+          "event": "InProgress",
+          "evidence": "Status updated"
         }
       ]
     },
