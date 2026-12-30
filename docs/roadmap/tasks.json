@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updated": "2026-12-30",
-  "lastId": 92,
+  "lastId": 93,
   "tasks": [
     {
       "id": "T20",
@@ -6864,6 +6864,61 @@
           "date": "2026-12-30",
           "event": "Done",
           "evidence": "docs/roadmap/evidence/2026-12-30-t74.md"
+        }
+      ]
+    },
+    {
+      "title": "Verify one durable Chain completion across replay and synthetic recovery",
+      "type": "verification",
+      "area": "chain-e2e",
+      "priority": "P1",
+      "goal": "In disposable CI, recover one supported completion after overlapping submissions and a discarded result.",
+      "scope": [
+        "T77 and T78 PostgreSQL fixture and restored account reads"
+      ],
+      "outOfScope": [
+        "Live data, real backup certification under T80, staging approval or APK promotion"
+      ],
+      "inputs": [
+        "apps/mehrchain-backend-e2e/src/mehrchain-backend/chain.integration.cjs",
+        ".github/workflows/ci.yml",
+        "T78 only replays sequentially at 8e600ef"
+      ],
+      "contextRefs": [
+        "D-006",
+        "D-007",
+        "D-008"
+      ],
+      "steps": [
+        "Submit overlapping requests, discard their results and explicitly replay.",
+        "Compare stored progress and partner receipt.",
+        "Restore the synthetic dump twice and verify identity and relations."
+      ],
+      "acceptance": [
+        {
+          "id": "A1",
+          "text": "Both clean CI jobs retain one log, one streak step and one support receipt after replay and two restores.",
+          "state": "pending"
+        }
+      ],
+      "verify": [
+        "Run CI Test Suite on a PR and inspect both Chain markers and both recovery passes in each job."
+      ],
+      "dependsOn": [],
+      "issue": null,
+      "id": "T93",
+      "status": "InProgress",
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-12-30",
+          "event": "Ready",
+          "evidence": "Explicit task definition supplied."
+        },
+        {
+          "date": "2026-12-30",
+          "event": "InProgress",
+          "evidence": "Status updated"
         }
       ]
     }
