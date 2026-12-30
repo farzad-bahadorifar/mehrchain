@@ -14,6 +14,63 @@ for (const [layout, onRequest] of [
       headers: { 'Content-Type': 'application/json' },
     });
 
+  test(layout + ' preserves visitor and session routing through simulated rollback', async (t) => {
+    const started = performance.now();
+    let origin;
+    const upstream = t.mock.method(globalThis, 'fetch', async (outbound) => {
+      const url = new URL(outbound.url);
+      assert.equal(url.origin, origin);
+      const visitor = outbound.headers.get('X-MehrChain-Client-IP');
+      if (url.pathname === '/api/auth/me') {
+        assert.equal(outbound.method, 'GET');
+        return Response.json(
+          {},
+          {
+            status: outbound.headers.get('Authorization') === 'Bearer fixture' ? 200 : 401,
+          },
+        );
+      }
+      assert.equal(url.pathname, '/api/auth/login');
+      if (visitor === '192.0.2.1') {
+        return Response.json(
+          { statusCode: 429 },
+          { status: 429, headers: { 'Retry-After': '12' } },
+        );
+      }
+      assert.equal(visitor, '192.0.2.2');
+      return Response.json(
+        {},
+        { status: (await outbound.json()).password === 'fixture' ? 201 : 401 },
+      );
+    });
+    for (const host of ['prior', 'candidate', 'prior']) {
+      origin = 'https://' + host + '.example.test';
+      const send = (request, visitor = '192.0.2.2') => {
+        request.headers.set('CF-Connecting-IP', visitor);
+        return onRequest({
+          request,
+          env: { BACKEND_ORIGIN: origin, BACKEND_PROXY_SECRET: 'a'.repeat(64) },
+        });
+      };
+      const limited = await send(login(), '192.0.2.1');
+      assert.equal(limited.status, 429);
+      assert.equal(limited.headers.get('Retry-After'), '12');
+      assert.equal((await send(login())).status, 201);
+      const invalid = new Request(login().url, {
+        method: 'POST',
+        body: JSON.stringify({ password: 'invalid' }),
+      });
+      assert.equal((await send(invalid)).status, 401);
+      const me = 'https://mehrchain.pages.dev/api/auth/me';
+      assert.equal((await send(new Request(me))).status, 401);
+      const verified = new Request(me, { headers: { Authorization: 'Bearer fixture' } });
+      assert.equal((await send(verified)).status, 200);
+    }
+    assert.equal(upstream.mock.callCount(), 15);
+    t.diagnostic(
+      'Simulated routing only, milliseconds: ' + (performance.now() - started).toFixed(1),
+    );
+  });
   test(`${layout} Pages proxy identifies upstream challenges and non-API limits`, async (t) => {
     const cases = [
       ['<html>Challenge</html>', 403, { 'cf-mitigated': 'challenge', 'Content-Type': 'text/html' }],

@@ -302,6 +302,17 @@ export const CommitmentStore = signalStore(
                   isCompletedToday: true,
                   history: [...(target.history || []), new Date().toISOString()],
                 };
+          // A newer sync may already include this write in yesterday's history.
+          const current = store.calendar();
+          if (
+            isRemote &&
+            current &&
+            updated.calendar &&
+            current.currentDayKey !== updated.calendar.currentDayKey &&
+            Date.parse(current.serverNow) > Date.parse(updated.calendar.serverNow)
+          ) {
+            return;
+          }
           mutationVersion++;
           applyCalendar(updated.calendar);
           patchState(store, {

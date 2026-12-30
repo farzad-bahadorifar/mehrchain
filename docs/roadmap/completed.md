@@ -56,5 +56,10 @@ Only the stated deliverable is Done. A local-code task does not claim deployment
 - [T79 — Document a repeatable backend exit and rollback procedure](tasks/T79.md): Produce a deployment checklist keeping the Pages API stable when replacing Deplexo.
 - [T91 — Clear obsolete check-in errors after account sync](tasks/T91.md): On a mounted Dashboard, a confirmed check-in or a new account day supersedes the old check-in error for that habit.
 - [T92 — Reject incomplete remote sessions before exposing account state](tasks/T92.md): Local implementation only. A remote sign-in may activate an account only after receiving its ID and token and storing both session entries.
+- [T93 — Verify one durable Chain completion across replay and synthetic recovery](tasks/T93.md): In disposable CI, recover one supported completion after overlapping submissions and a discarded result.
+- [T94 — Reject malformed identity on session restore](tasks/T94.md): A 200 profile without a usable ID currently activates invalid state. Preserve the retryable cache without loading an account.
+- [T95 — Prevent superseded sign-in responses from activating a session](tasks/T95.md): An older login currently replaces logout or a newer account. Only the latest active sign-in attempt may commit.
+- [T96 — Keep a late completion from checking the next day](tasks/T96.md): After next-day sync an earlier success currently checks today. Retain the newer server snapshot.
+- [T97 — Preserve proxy request identity across a simulated origin rollback](tasks/T97.md): Each Pages layout locally forwards valid and invalid login, profile and visitor limits to the selected origin on A to B to A.
 
 Earlier implementation/acceptance records remain in [legacy disposition](legacy.md) and linked history.

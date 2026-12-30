@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updated": "2026-12-30",
-  "lastId": 93,
+  "lastId": 97,
   "tasks": [
     {
       "id": "T20",
@@ -6898,7 +6898,8 @@
         {
           "id": "A1",
           "text": "Both clean CI jobs retain one log, one streak step and one support receipt after replay and two restores.",
-          "state": "pending"
+          "state": "pass",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t93.md - T93 regression results"
         }
       ],
       "verify": [
@@ -6907,8 +6908,10 @@
       "dependsOn": [],
       "issue": null,
       "id": "T93",
-      "status": "InProgress",
-      "evidence": [],
+      "status": "Done",
+      "evidence": [
+        "docs/roadmap/evidence/2026-12-30-t93.md - T93 regression results"
+      ],
       "history": [
         {
           "date": "2026-12-30",
@@ -6919,6 +6922,287 @@
           "date": "2026-12-30",
           "event": "InProgress",
           "evidence": "Status updated"
+        },
+        {
+          "date": "2026-12-30",
+          "event": "Verified A1",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t93.md - T93 regression results"
+        },
+        {
+          "date": "2026-12-30",
+          "event": "Done",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t93.md - T93 regression results"
+        }
+      ]
+    },
+    {
+      "title": "Reject malformed identity on session restore",
+      "type": "bug",
+      "area": "auth",
+      "priority": "P1",
+      "goal": "A 200 profile without a usable ID currently activates invalid state. Preserve the retryable cache without loading an account.",
+      "scope": [
+        "Remote GET /auth/me during restore"
+      ],
+      "outOfScope": [
+        "Device diagnosis, changes to the API and demo login"
+      ],
+      "inputs": [
+        "apps/mehrchain-frontend/src/app/core/services/auth.service.ts",
+        "apps/mehrchain-frontend/src/app/core/services/auth.service.spec.ts",
+        "T92 at 8e600ef checks login completeness but not this session transition."
+      ],
+      "contextRefs": [
+        "D-006",
+        "D-007",
+        "D-008"
+      ],
+      "steps": [
+        "Return missing, whitespace and numeric IDs.",
+        "Validate before caching.",
+        "Retry with a valid identity."
+      ],
+      "acceptance": [
+        {
+          "id": "A1",
+          "text": "All three malformed profiles leave the session inactive, preserve credentials and permit valid retry.",
+          "state": "pass",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t93.md - T94 regression results"
+        }
+      ],
+      "verify": [
+        "Run nx test mehrchain-frontend --watch=false --skip-nx-cache and inspect AuthService regressions."
+      ],
+      "dependsOn": [],
+      "issue": null,
+      "id": "T94",
+      "status": "Done",
+      "evidence": [
+        "docs/roadmap/evidence/2026-12-30-t93.md - T94 regression results"
+      ],
+      "history": [
+        {
+          "date": "2026-12-30",
+          "event": "Ready",
+          "evidence": "Explicit task definition supplied."
+        },
+        {
+          "date": "2026-12-30",
+          "event": "InProgress",
+          "evidence": "Status updated"
+        },
+        {
+          "date": "2026-12-30",
+          "event": "Verified A1",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t93.md - T94 regression results"
+        },
+        {
+          "date": "2026-12-30",
+          "event": "Done",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t93.md - T94 regression results"
+        }
+      ]
+    },
+    {
+      "title": "Prevent superseded sign-in responses from activating a session",
+      "type": "bug",
+      "area": "auth",
+      "priority": "P1",
+      "goal": "An older login currently replaces logout or a newer account. Only the latest active sign-in attempt may commit.",
+      "scope": [
+        "Remote password, verification and Google sign-in within one service instance"
+      ],
+      "outOfScope": [
+        "Device diagnosis, changes to the API and demo login"
+      ],
+      "inputs": [
+        "apps/mehrchain-frontend/src/app/core/services/auth.service.ts",
+        "apps/mehrchain-frontend/src/app/core/services/auth.service.spec.ts",
+        "T92 at 8e600ef checks login completeness but not this session transition."
+      ],
+      "contextRefs": [
+        "D-006",
+        "D-007",
+        "D-008"
+      ],
+      "steps": [
+        "Resolve login after logout and after a second login.",
+        "Invalidate earlier attempts before writes.",
+        "Check identity, token and account loads."
+      ],
+      "acceptance": [
+        {
+          "id": "A1",
+          "text": "A late login cannot restore a logged-out session or replace a newer account.",
+          "state": "pass",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t93.md - T95 regression results"
+        }
+      ],
+      "verify": [
+        "Run nx test mehrchain-frontend --watch=false --skip-nx-cache and inspect AuthService regressions."
+      ],
+      "dependsOn": [],
+      "issue": null,
+      "id": "T95",
+      "status": "Done",
+      "evidence": [
+        "docs/roadmap/evidence/2026-12-30-t93.md - T95 regression results"
+      ],
+      "history": [
+        {
+          "date": "2026-12-30",
+          "event": "Ready",
+          "evidence": "Explicit task definition supplied."
+        },
+        {
+          "date": "2026-12-30",
+          "event": "InProgress",
+          "evidence": "Status updated"
+        },
+        {
+          "date": "2026-12-30",
+          "event": "Verified A1",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t93.md - T95 regression results"
+        },
+        {
+          "date": "2026-12-30",
+          "event": "Done",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t93.md - T95 regression results"
+        }
+      ]
+    },
+    {
+      "title": "Keep a late completion from checking the next day",
+      "type": "bug",
+      "area": "habit-sync",
+      "priority": "P1",
+      "goal": "After next-day sync an earlier success currently checks today. Retain the newer server snapshot.",
+      "scope": [
+        "Remote check-in replies older than the displayed server day"
+      ],
+      "outOfScope": [
+        "Automatic replay, offline queue, changing server time policy"
+      ],
+      "inputs": [
+        "apps/mehrchain-frontend/src/app/core/store/commitment.store.ts",
+        "apps/mehrchain-frontend/src/app/core/store/commitment.store.spec.ts",
+        "T77 and T91 at 8e600ef protect feedback but a late success can still replace the habit."
+      ],
+      "contextRefs": [
+        "D-006",
+        "D-007",
+        "D-008"
+      ],
+      "steps": [
+        "Delay the PATCH until next-day sync.",
+        "Ignore stale day replies before mutation.",
+        "Verify rejection and lost-response controls."
+      ],
+      "acceptance": [
+        {
+          "id": "A1",
+          "text": "A late prior-day success leaves today unchecked with streak one and no extra write.",
+          "state": "pass",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t93.md - T96 regression results"
+        }
+      ],
+      "verify": [
+        "Run nx test mehrchain-frontend --watch=false --skip-nx-cache and inspect CommitmentStore regressions."
+      ],
+      "dependsOn": [],
+      "issue": null,
+      "id": "T96",
+      "status": "Done",
+      "evidence": [
+        "docs/roadmap/evidence/2026-12-30-t93.md - T96 regression results"
+      ],
+      "history": [
+        {
+          "date": "2026-12-30",
+          "event": "Ready",
+          "evidence": "Explicit task definition supplied."
+        },
+        {
+          "date": "2026-12-30",
+          "event": "InProgress",
+          "evidence": "Status updated"
+        },
+        {
+          "date": "2026-12-30",
+          "event": "Verified A1",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t93.md - T96 regression results"
+        },
+        {
+          "date": "2026-12-30",
+          "event": "Done",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t93.md - T96 regression results"
+        }
+      ]
+    },
+    {
+      "title": "Preserve proxy request identity across a simulated origin rollback",
+      "type": "verification",
+      "area": "hosting",
+      "priority": "P1",
+      "goal": "Each Pages layout locally forwards valid and invalid login, profile and visitor limits to the selected origin on A to B to A.",
+      "scope": [
+        "Pages handlers with a synthetic upstream"
+      ],
+      "outOfScope": [
+        "Real hosting, network timing and T81 acceptance"
+      ],
+      "inputs": [
+        "scripts/pages-api.test.mjs",
+        "T81 staging rehearsal is still blocked."
+      ],
+      "contextRefs": [
+        "D-006",
+        "D-007",
+        "D-008"
+      ],
+      "steps": [
+        "Inject a fetch double.",
+        "Change the configured origin twice.",
+        "Check identity and status forwarding at each step."
+      ],
+      "acceptance": [
+        {
+          "id": "A1",
+          "text": "Both layouts preserve origin, profile bearer, visitor isolation and retry timing across rollback.",
+          "state": "pass",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t93.md - T97 regression results"
+        }
+      ],
+      "verify": [
+        "node --test scripts/pages-api.test.mjs"
+      ],
+      "dependsOn": [],
+      "issue": null,
+      "id": "T97",
+      "status": "Done",
+      "evidence": [
+        "docs/roadmap/evidence/2026-12-30-t93.md - T97 regression results"
+      ],
+      "history": [
+        {
+          "date": "2026-12-30",
+          "event": "Ready",
+          "evidence": "Explicit task definition supplied."
+        },
+        {
+          "date": "2026-12-30",
+          "event": "InProgress",
+          "evidence": "Status updated"
+        },
+        {
+          "date": "2026-12-30",
+          "event": "Verified A1",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t93.md - T97 regression results"
+        },
+        {
+          "date": "2026-12-30",
+          "event": "Done",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t93.md - T97 regression results"
         }
       ]
     }

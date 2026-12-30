@@ -43,6 +43,59 @@ describe('AuthService (Frontend)', () => {
     localStorage.clear();
   });
 
+  it.each([{}, { id: '   ' }, { id: 1 }])(
+    'keeps a malformed restore retryable: %j',
+    async (bad) => {
+      await service.ready;
+      const cached = JSON.stringify({ id: 'owner' });
+      localStorage.setItem('mehrchain_auth_user_v1', cached);
+      localStorage.setItem('mehrchain_auth_token_v1', 'remote-owner');
+      const restore = service.retrySession();
+      await Promise.resolve();
+      httpMock.expectOne((r) => r.url.endsWith('/auth/me')).flush(bad);
+      await restore;
+      expect(service.currentUser()).toBeNull();
+      expect(localStorage.getItem('mehrchain_auth_user_v1')).toBe(cached);
+      expect(service.getToken()).toBe('remote-owner');
+      expect(mockCommitmentStore.loadForUser).not.toHaveBeenCalled();
+      expect(mockCommitmentStore.syncWithBackend).not.toHaveBeenCalled();
+      expect(service.sessionError()).toContain('Could not verify');
+      const retry = service.retrySession();
+      await Promise.resolve();
+      httpMock.expectOne((r) => r.url.endsWith('/auth/me')).flush({ id: 'owner' });
+      await retry;
+      expect(service.currentUser()?.id).toBe('owner');
+    },
+  );
+
+  it('rejects a late login after logout', async () => {
+    await service.ready;
+    const login = service.login('first', 'fixture');
+    const first = httpMock.expectOne((r) => r.url.endsWith('/auth/login'));
+    service.logout();
+    first.flush({ user: { id: 'first' }, accessToken: 'remote-first' });
+    await expect(login).rejects.toThrow();
+    expect(service.currentUser()).toBeNull();
+    expect(service.getToken()).toBeNull();
+    expect(mockCommitmentStore.loadForUser).not.toHaveBeenCalled();
+  });
+
+  it('keeps the newer account when the older login returns last', async () => {
+    await service.ready;
+    const login = service.login('first', 'fixture');
+    const first = httpMock.expectOne((r) => r.url.endsWith('/auth/login'));
+    const newer = service.login('second', 'fixture');
+    httpMock
+      .expectOne((r) => r.url.endsWith('/auth/login'))
+      .flush({ user: { id: 'second' }, accessToken: 'remote-second' });
+    await newer;
+    first.flush({ user: { id: 'first' }, accessToken: 'remote-first' });
+    await expect(login).rejects.toThrow();
+    expect(service.currentUser()?.id).toBe('second');
+    expect(service.getToken()).toBe('remote-second');
+    expect(mockCommitmentStore.loadForUser).toHaveBeenCalledTimes(1);
+  });
+
   it('should initialize with no user if storage is empty', () => {
     expect(service.currentUser()).toBeNull();
     expect(service.isAuthenticated()).toBe(false);

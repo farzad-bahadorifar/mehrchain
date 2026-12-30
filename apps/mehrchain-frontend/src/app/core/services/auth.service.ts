@@ -179,6 +179,9 @@ export class AuthService {
             .pipe(timeout(90000)),
         );
         if (this.getToken() !== token) return;
+        if (typeof user?.id !== 'string' || !user.id.trim()) {
+          throw new Error('Incomplete session profile.');
+        }
         localStorage.setItem(this.AUTH_KEY, JSON.stringify(user));
         this.currentUserSignal.set(user);
         this.commitmentStore.loadForUser(user.id);
@@ -332,6 +335,7 @@ export class AuthService {
    * Verifies the 6-digit OTP code and saves the active session.
    */
   async verifyEmail(email: string, code: string): Promise<UserProfile> {
+    const attempt = ++this.signInAttempt;
     const cleanEmail = email.trim().toLowerCase();
     const cleanCode = code.trim();
 
@@ -349,7 +353,7 @@ export class AuthService {
         this.http.post<AuthResponse>(`${this.API_URL}/verify-email`, payload),
       );
 
-      return this.activateRemoteSession(res);
+      return this.activateRemoteSession(res, attempt);
     } catch (err: any) {
       if (this.isNetworkError(err)) {
         if (foundLocal) {
@@ -434,7 +438,12 @@ export class AuthService {
   /**
    * Publish a remote identity only after both session writes succeed.
    */
-  private activateRemoteSession(response: AuthResponse): UserProfile {
+  private signInAttempt = 0;
+
+  private activateRemoteSession(response: AuthResponse, attempt: number): UserProfile {
+    if (attempt !== this.signInAttempt) {
+      throw new Error('Sign-in was superseded. Please try again if needed.');
+    }
     const { user, accessToken } = response ?? {};
     if (
       typeof user?.id !== 'string' ||
@@ -464,6 +473,7 @@ export class AuthService {
   }
 
   async googleLogin(idToken: string): Promise<UserProfile> {
+    const attempt = ++this.signInAttempt;
     try {
       const res = await firstValueFrom(
         this.http.post<AuthResponse>(`${this.API_URL}/google`, {
@@ -472,7 +482,7 @@ export class AuthService {
         }),
       );
 
-      return this.activateRemoteSession(res);
+      return this.activateRemoteSession(res, attempt);
     } catch (err: any) {
       if (this.isNetworkError(err)) {
         throw new Error(
@@ -518,6 +528,7 @@ export class AuthService {
    * Authenticates user credentials with email or username.
    */
   async login(identifier: string, password?: string): Promise<UserProfile> {
+    const attempt = ++this.signInAttempt;
     const cleanId = identifier.trim().toLowerCase();
 
     try {
@@ -530,7 +541,7 @@ export class AuthService {
         this.http.post<AuthResponse>(`${this.API_URL}/login`, payload),
       );
 
-      return this.activateRemoteSession(res);
+      return this.activateRemoteSession(res, attempt);
     } catch (err: any) {
       if (this.isNetworkError(err)) {
         throw new Error(
@@ -576,6 +587,7 @@ export class AuthService {
 
   logout(): void {
     this.sessionError.set(null);
+    this.signInAttempt++;
     this.commitmentStore.resetState();
     localStorage.removeItem(this.AUTH_KEY);
     localStorage.removeItem(this.TOKEN_KEY);
@@ -613,6 +625,7 @@ export class AuthService {
       );
       localStorage.removeItem('mehrchain_mero_customization_v1');
     }
+    this.signInAttempt++;
     this.commitmentStore.resetState();
     localStorage.removeItem(this.AUTH_KEY);
     localStorage.removeItem(this.TOKEN_KEY);
