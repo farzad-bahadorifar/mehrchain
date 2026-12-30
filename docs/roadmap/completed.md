@@ -55,5 +55,6 @@ Only the stated deliverable is Done. A local-code task does not claim deployment
 - [T78 — Exercise the two-account Chain loop in CI](tasks/T78.md): A clean CI job verifies persistence of a supported completion between two separate accounts.
 - [T79 — Document a repeatable backend exit and rollback procedure](tasks/T79.md): Produce a deployment checklist keeping the Pages API stable when replacing Deplexo.
 - [T91 — Clear obsolete check-in errors after account sync](tasks/T91.md): On a mounted Dashboard, a confirmed check-in or a new account day supersedes the old check-in error for that habit.
+- [T92 — Reject incomplete remote sessions before exposing account state](tasks/T92.md): Local implementation only. A remote sign-in may activate an account only after receiving its ID and token and storing both session entries.
 
 Earlier implementation/acceptance records remain in [legacy disposition](legacy.md) and linked history.

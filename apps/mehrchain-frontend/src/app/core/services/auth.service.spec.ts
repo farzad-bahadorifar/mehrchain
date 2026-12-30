@@ -372,4 +372,81 @@ describe('AuthService (Frontend)', () => {
     expect(service.getToken()).toBeNull();
     expect(mockCommitmentStore.loadForUser).not.toHaveBeenCalled();
   });
+  it.each([401, 403, 503])('keeps login anonymous after HTTP %i', async (status) => {
+    const login = service.login('account@example.invalid');
+    httpMock
+      .expectOne((r) => r.url.endsWith('/auth/login'))
+      .flush(null, { status, statusText: 'Rejected' });
+    await expect(login).rejects.toThrow();
+    expect(service.getToken()).toBeNull();
+    expect(service.currentUser()).toBeNull();
+    expect(mockCommitmentStore.loadForUser).not.toHaveBeenCalled();
+  });
+
+  it.each([{ user: { id: 'B' } }, { user: {}, accessToken: 'remote' }])(
+    'rejects an incomplete session before loading any account',
+    async (body) => {
+      const login = service.login('account@example.invalid');
+      httpMock.expectOne((r) => r.url.endsWith('/auth/login')).flush(body);
+      await expect(login).rejects.toThrow();
+      expect(service.getToken()).toBeNull();
+      expect(service.currentUser()).toBeNull();
+      expect(mockCommitmentStore.loadForUser).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each(['user', 'token'])('rolls back a rejected %s write', async (field) => {
+    const write = Storage.prototype.setItem;
+    const spy = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(function (
+      this: Storage,
+      key,
+      value,
+    ) {
+      if (key === 'mehrchain_auth_' + field + '_v1')
+        throw new DOMException('Quota exceeded', 'QuotaExceededError');
+      write.call(this, key, value);
+    });
+    try {
+      const login = service.googleLogin('fixture');
+      httpMock
+        .expectOne((r) => r.url.endsWith('/auth/google'))
+        .flush({ user: { id: 'B' }, accessToken: 'remote' });
+      await expect(login).rejects.toThrow();
+      expect(localStorage.getItem('mehrchain_auth_user_v1')).toBeNull();
+      expect(service.getToken()).toBeNull();
+      expect(service.currentUser()).toBeNull();
+      expect(mockCommitmentStore.loadForUser).not.toHaveBeenCalled();
+    } finally {
+      spy.mockRestore();
+    }
+  });
+
+  it('restores only the server identity and ignores a late profile after logout', async () => {
+    await service.ready;
+    localStorage.setItem('mehrchain_auth_user_v1', JSON.stringify({ id: 'A' }));
+    localStorage.setItem('mehrchain_auth_token_v1', 'remote');
+    const restore = service.retrySession();
+    await Promise.resolve();
+    expect(service.currentUser()).toBeNull();
+    const profile = httpMock.expectOne((r) => r.url.endsWith('/auth/me'));
+    service.logout();
+    profile.flush({ id: 'A' });
+    await restore;
+    expect(service.currentUser()).toBeNull();
+    expect(service.getToken()).toBeNull();
+    expect(mockCommitmentStore.loadForUser).not.toHaveBeenCalled();
+  });
+
+  it('uses the validated profile instead of showing the previous account', async () => {
+    await service.ready;
+    localStorage.setItem('mehrchain_auth_user_v1', JSON.stringify({ id: 'A' }));
+    localStorage.setItem('mehrchain_auth_token_v1', 'remote');
+    const restore = service.retrySession();
+    await Promise.resolve();
+    expect(service.currentUser()).toBeNull();
+    httpMock.expectOne((r) => r.url.endsWith('/auth/me')).flush({ id: 'B' });
+    await restore;
+    expect(service.currentUser()?.id).toBe('B');
+    expect(mockCommitmentStore.loadForUser.mock.calls).toEqual([['B']]);
+  });
 });

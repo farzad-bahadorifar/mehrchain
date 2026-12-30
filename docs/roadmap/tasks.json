@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updated": "2026-12-30",
-  "lastId": 91,
+  "lastId": 92,
   "tasks": [
     {
       "id": "T20",
@@ -6798,6 +6798,72 @@
           "date": "2026-12-30",
           "event": "Done",
           "evidence": "docs/roadmap/evidence/2026-12-30-t91-t77-retest.md - 664571c"
+        }
+      ]
+    },
+    {
+      "title": "Reject incomplete remote sessions before exposing account state",
+      "type": "bug",
+      "area": "auth",
+      "priority": "P1",
+      "goal": "Local implementation only. A remote sign-in may activate an account only after receiving its ID and token and storing both session entries.",
+      "scope": [
+        "T74 local regression on password, Google and email verification session writes"
+      ],
+      "outOfScope": [
+        "Device diagnosis, JWT policy, storage migration and promotion"
+      ],
+      "inputs": [
+        "apps/mehrchain-frontend/src/app/core/services/auth.service.ts",
+        "Return a user without a token or reject the token write after a successful response."
+      ],
+      "contextRefs": [
+        "D-006",
+        "D-007"
+      ],
+      "steps": [
+        "Reproduce missing identity and partial storage using Angular HTTP tests.",
+        "Validate the pair and clean up failed writes before exposing user state.",
+        "Repeat success, rejection, logout and recovery checks."
+      ],
+      "acceptance": [
+        {
+          "id": "A1",
+          "text": "Incomplete responses and rejected token writes leave no new profile, active identity or account load in an anonymous session. Valid sessions still work.",
+          "state": "pass",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t74.md - three failing cases reproduced, 39 focused frontend tests passed after repair."
+        }
+      ],
+      "verify": [
+        "npx nx test mehrchain-frontend --include=**/auth.service.spec.ts --watch=false"
+      ],
+      "dependsOn": [],
+      "issue": null,
+      "id": "T92",
+      "status": "Done",
+      "evidence": [
+        "docs/roadmap/evidence/2026-12-30-t74.md"
+      ],
+      "history": [
+        {
+          "date": "2026-12-30",
+          "event": "Ready",
+          "evidence": "Explicit task definition supplied."
+        },
+        {
+          "date": "2026-12-30",
+          "event": "InProgress",
+          "evidence": "Status updated"
+        },
+        {
+          "date": "2026-12-30",
+          "event": "Verified A1",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t74.md - three failing cases reproduced, 39 focused frontend tests passed after repair."
+        },
+        {
+          "date": "2026-12-30",
+          "event": "Done",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t74.md"
         }
       ]
     }

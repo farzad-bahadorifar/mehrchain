@@ -94,4 +94,43 @@ for (const [layout, onRequest] of [
     }
     assert.equal(upstream.mock.callCount(), 0);
   });
+  test(layout + ' permits WebView preflight even when the login upstream is offline', async (t) => {
+    const upstream = t.mock.method(globalThis, 'fetch', async () => {
+      throw new TypeError('offline');
+    });
+    const origin = 'https://localhost';
+    for (const [path, method, header] of [
+      ['login', 'POST', 'content-type'],
+      ['me', 'GET', 'authorization'],
+    ]) {
+      const request = new Request('https://mehrchain.pages.dev/api/auth/' + path, {
+        method: 'OPTIONS',
+        headers: {
+          Origin: origin,
+          'Access-Control-Request-Method': method,
+          'Access-Control-Request-Headers': header,
+        },
+      });
+      const response = await onRequest({ request });
+      assert.equal(response.status, 204);
+      assert.ok(['*', origin].includes(response.headers.get('Access-Control-Allow-Origin')));
+      assert.ok(response.headers.get('Access-Control-Allow-Methods').split(/, */).includes(method));
+      assert.ok(
+        response.headers
+          .get('Access-Control-Allow-Headers')
+          .toLowerCase()
+          .split(/, */)
+          .includes(header),
+      );
+    }
+    assert.equal(upstream.mock.callCount(), 0);
+    const request = login();
+    request.headers.set('Origin', origin);
+    const response = await onRequest({ request });
+    assert.equal(upstream.mock.callCount(), 1);
+    assert.equal(upstream.mock.calls[0].arguments[0].headers.get('Origin'), origin);
+    assert.equal(response.status, 502);
+    assert.ok(['*', origin].includes(response.headers.get('Access-Control-Allow-Origin')));
+    assert.deepEqual(await response.json(), { code: 'API_INGRESS_UNAVAILABLE' });
+  });
 }
