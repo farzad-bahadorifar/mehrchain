@@ -5713,7 +5713,8 @@
         {
           "id": "A1",
           "text": "Rejection shows no success. After refresh the committed case shows one log and one eligible card. Record any failure for a separate fix.",
-          "state": "pending"
+          "state": "pass",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t91-t77-retest.md - six isolated scenarios and 12 rendered replay checks at 664571c"
         },
         {
           "id": "A2",
@@ -5728,8 +5729,10 @@
       "dependsOn": [],
       "issue": "https://github.com/farzad-bahadorifar/mehrchain/issues/117",
       "id": "T77",
-      "status": "Blocked",
-      "evidence": [],
+      "status": "Done",
+      "evidence": [
+        "docs/roadmap/evidence/2026-12-30-t91-t77-retest.md - isolated retest after T91 at 664571c"
+      ],
       "history": [
         {
           "date": "2026-12-18",
@@ -5755,9 +5758,23 @@
           "date": "2026-12-30",
           "event": "Blocked",
           "evidence": "T91: stale check-in errors survive sync. Fix T91 and repeat the isolated T77 matrix with rendered UI before clearance."
+        },
+        {
+          "date": "2026-12-30",
+          "event": "InProgress",
+          "evidence": "Status updated"
+        },
+        {
+          "date": "2026-12-30",
+          "event": "Verified A1",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t91-t77-retest.md - six isolated scenarios and 12 rendered replay checks at 664571c"
+        },
+        {
+          "date": "2026-12-30",
+          "event": "Done",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t91-t77-retest.md - isolated retest after T91 at 664571c"
         }
-      ],
-      "blockedReason": "T91: stale check-in errors survive sync. Fix T91 and repeat the isolated T77 matrix with rendered UI before clearance."
+      ]
     },
     {
       "title": "Exercise the two-account Chain loop in CI",
@@ -6688,12 +6705,14 @@
         {
           "id": "A1",
           "text": "Same-day confirmation clears stale failure feedback. Next-day sync shows a fresh action without replay or yesterday's error.",
-          "state": "pending"
+          "state": "pass",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t91-t77-retest.md - confirmed and rollover DOM states, no replay"
         },
         {
           "id": "A2",
           "text": "Automated regression tests retain genuine same-day rejection feedback and unrelated errors, including out-of-order replies.",
-          "state": "pending"
+          "state": "pass",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t91-t77-retest.md - 16 Dashboard tests including late failures and Continue feedback"
         }
       ],
       "verify": [
@@ -6702,8 +6721,10 @@
       "dependsOn": [],
       "issue": null,
       "id": "T91",
-      "status": "InProgress",
-      "evidence": [],
+      "status": "Done",
+      "evidence": [
+        "docs/roadmap/evidence/2026-12-30-t91-t77-retest.md - 664571c"
+      ],
       "history": [
         {
           "date": "2026-12-30",
@@ -6714,6 +6735,21 @@
           "date": "2026-12-30",
           "event": "InProgress",
           "evidence": "Status updated"
+        },
+        {
+          "date": "2026-12-30",
+          "event": "Verified A1",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t91-t77-retest.md - confirmed and rollover DOM states, no replay"
+        },
+        {
+          "date": "2026-12-30",
+          "event": "Verified A2",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t91-t77-retest.md - 16 Dashboard tests including late failures and Continue feedback"
+        },
+        {
+          "date": "2026-12-30",
+          "event": "Done",
+          "evidence": "docs/roadmap/evidence/2026-12-30-t91-t77-retest.md - 664571c"
         }
       ]
     }

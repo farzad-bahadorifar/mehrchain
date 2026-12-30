@@ -163,7 +163,6 @@ English; see [contributing](../CONTRIBUTING.md).
 | [T30](roadmap/tasks/T30.md) | Check Profile V2 on Android Chrome and installed PWA | verification | Blocked | P1 |
 | [T56](roadmap/tasks/T56.md) | Verify cold-start Welcome styling on installed Android PWA | verification | Blocked | P1 |
 | [T74](roadmap/tasks/T74.md) | Isolate the signed Android 1.0.0 sign-in failure | analysis | Blocked | P0 |
-| [T77](roadmap/tasks/T77.md) | Keep unconfirmed check-ins out of confirmed progress | verification | Blocked | P1 |
 | [T78](roadmap/tasks/T78.md) | Exercise the two-account Chain loop in CI | implementation | Ready | P1 |
 | [T79](roadmap/tasks/T79.md) | Document a repeatable backend exit and rollback procedure | analysis | Ready | P0 |
 | [T80](roadmap/tasks/T80.md) | Prove recovery from a PostgreSQL backup in isolation | verification | Blocked | P0 |
@@ -177,7 +176,6 @@ English; see [contributing](../CONTRIBUTING.md).
 | [T88](roadmap/tasks/T88.md) | Review a themed habit picker for both invitation paths | analysis | Blocked | P2 |
 | [T89](roadmap/tasks/T89.md) | Deliver an opted-in daily web reminder with the app closed | implementation | Blocked | P1 |
 | [T90](roadmap/tasks/T90.md) | Verify Android daily reminders while the app is closed | verification | Blocked | P1 |
-| [T91](roadmap/tasks/T91.md) | Clear obsolete check-in errors after account sync | bug | InProgress | P1 |
 
 Updated: 2026-12-30, Asia/Tehran. Next ID: T92.
 

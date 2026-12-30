@@ -51,5 +51,7 @@ Only the stated deliverable is Done. A local-code task does not claim deployment
 - [T73 — Publish the separate signed Android 1.0.0 baseline](tasks/T73.md): GitHub Latest contains the verified 1.0.0 signed APK for com.mehrchain.mobile and the stable update endpoint reports its matching manifest.
 - [T75 — Return a safe response for unexpected API errors](tasks/T75.md): Replace raw unknown Error messages in 500 responses with a stable public message.
 - [T76 — Stop reporting unscheduled web reminders as successful](tasks/T76.md): A granted browser permission alone must never produce a successful daily schedule result.
+- [T77 — Keep unconfirmed check-ins out of confirmed progress](tasks/T77.md): Prove the account flow handles rejected and lost responses without phantom or duplicate completions.
+- [T91 — Clear obsolete check-in errors after account sync](tasks/T91.md): On a mounted Dashboard, a confirmed check-in or a new account day supersedes the old check-in error for that habit.
 
 Earlier implementation/acceptance records remain in [legacy disposition](legacy.md) and linked history.
