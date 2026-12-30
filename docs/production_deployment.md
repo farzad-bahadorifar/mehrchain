@@ -47,3 +47,5 @@ on Deplexo. The web app, PWA, and signed Android app use the same public API.
 
 The November 2026 migration, production checks, and previous-provider rollback
 details are in the [T72 cutover record](roadmap/evidence/2026-11-19-t72-hosting-rehearsal.md#production-cutover-result).
+
+For a host change, follow the [exit and rollback checklist](backend_exit.md).

@@ -163,7 +163,6 @@ English; see [contributing](../CONTRIBUTING.md).
 | [T30](roadmap/tasks/T30.md) | Check Profile V2 on Android Chrome and installed PWA | verification | Blocked | P1 |
 | [T56](roadmap/tasks/T56.md) | Verify cold-start Welcome styling on installed Android PWA | verification | Blocked | P1 |
 | [T74](roadmap/tasks/T74.md) | Isolate the signed Android 1.0.0 sign-in failure | analysis | Blocked | P0 |
-| [T79](roadmap/tasks/T79.md) | Document a repeatable backend exit and rollback procedure | analysis | Ready | P0 |
 | [T80](roadmap/tasks/T80.md) | Prove recovery from a PostgreSQL backup in isolation | verification | Blocked | P0 |
 | [T81](roadmap/tasks/T81.md) | Rehearse the replacement API host and rollback | verification | Blocked | P0 |
 | [T82](roadmap/tasks/T82.md) | Verify signed APK sign-in and cold relaunch on device | verification | Blocked | P0 |
