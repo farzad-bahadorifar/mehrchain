@@ -7,6 +7,46 @@ row is one independently verifiable outcome. Its card defines inputs, scope,
 starting files, steps, acceptance and verification. Do not add vague umbrellas
 such as "improve UI", "finish authentication" or "test everything".
 
+## Session 7 checkpoint
+
+**31 December 2026 | Paused for owner replanning.** Basket 1 remains open.
+Session 8 has not started. This checkpoint schedules no release or cutover.
+
+### Completed work
+
+- [T75-T79 and T91-T97](roadmap/completed.md) are complete within their
+  recorded scope. T75 protects unexpected API errors. T76 stops false web
+  scheduling success. Closed-app reminder delivery remains unproven.
+- T77, T78 and T91 cover server confirmation, recovery and two-account CI.
+  [T93](roadmap/evidence/2026-12-30-t93.md) covers same-day replay and
+  synthetic recovery. T79 documents rollback and T97 simulates proxy changes.
+- [PR #136](https://github.com/farzad-bahadorifar/mehrchain/pull/136),
+  [#137](https://github.com/farzad-bahadorifar/mehrchain/pull/137) and
+  [#138](https://github.com/farzad-bahadorifar/mehrchain/pull/138) include
+  session validation, replay tests and protection against stale responses.
+  The review reported 572 local checks at ab5f79d, including nine tooling
+  checks. Post-merge CI and Android builds passed. APK signing was skipped.
+
+### Evidence still required
+
+| Cards | Acceptance evidence |
+| --- | --- |
+| T29 | Authorized disposable account and deployed username save and removal. |
+| T30, T56 | Profile, keyboard and cold-start checks on Android Chrome and installed PWA. |
+| T74, T82 | Compare signed login with Chrome on a phone. Verify fresh install, compatible upgrade and cold relaunch on the candidate. Keep APK promotion paused. |
+| T80, T81 | Restore an independent authorized backup twice in isolation, then rehearse a staged host switch and timed rollback with synthetic data. |
+
+### Replanning boundary
+
+T96 covers a late response crossing midnight. Replaying a request after
+midnight remains an unverified scenario. If selected later, use a controlled
+clock and disposable PostgreSQL to compare sends, receipts, durable rows,
+streak changes and visible support cards across the day boundary.
+
+All 15 active cards are blocked at this checkpoint. Recheck prerequisites for
+T83-T88 before starting Basket 2. T89 and T90 depend on T86. The future visual
+direction remains archived. The intake below describes earlier planning.
+
 ## December 18 intake — stabilization and v1.1
 
 The technical backlog and December 18 launch notes describe targets, not release

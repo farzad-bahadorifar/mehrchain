@@ -17,7 +17,15 @@ MehrChain is an open-source daily habit tracker. Check in on your own or link a 
 - **Android:** Use the [web app](https://mehrchain.pages.dev/) in Chrome or install it as a PWA. Promotion of the [signed 1.0.0 APK](https://github.com/farzad-bahadorifar/mehrchain/releases/tag/v1.0.0) is paused after a sign-in failure reported on November 30, 2026. The cause remains unconfirmed.
     
 
-> **Development status:** See the [active roadmap](docs/development_roadmap.md), [task evidence](docs/roadmap/completed.md), and source version metadata. Local checks, deployment, and real-device acceptance are tracked separately.
+## Project status | 31 December 2026
+
+Development is paused for replanning after the seventh stabilization review.
+The reviewed application revision is [ab5f79d](https://github.com/farzad-bahadorifar/mehrchain/commit/ab5f79d).
+The published Android 1.0.0 APK predates the session fixes. Device sign-in,
+backup recovery and host rollback still need verification.
+
+See the [roadmap checkpoint](docs/development_roadmap.md#session-7-checkpoint)
+for completed work and outstanding evidence. No launch date has been set.
 
 [Version metadata](app-version.json)
 
@@ -120,9 +128,9 @@ mehrchain/                               # Nx 22.5 Monorepo
 
 ### Production hosting
 
-Cloudflare Pages serves [MehrChain](https://mehrchain.pages.dev) and proxies
+The documented configuration serves [MehrChain](https://mehrchain.pages.dev) via Cloudflare Pages and proxies
 `/api/*` to the backend on **Deplexo**, which uses Neon PostgreSQL. The web app,
-PWA, and Android APK use the same public API address.
+PWA, and Android APK use the same public API address. The live Deplexo route and health remain unverified.
 
 See the [production deployment guide](docs/production_deployment.md) for the
 Docker build, runtime settings, and deployment checks.
@@ -131,7 +139,7 @@ Docker build, runtime settings, and deployment checks.
 
 Use the [active roadmap](docs/development_roadmap.md) for current priorities, dependencies and blockers. The [task registry](docs/roadmap/tasks.json) drives the generated cards. Design approval, implementation and release verification are separate outcomes.
 
-See the [completed ledger](docs/roadmap/completed.md) for T33–T53 and the [dropped ledger](docs/roadmap/dropped.md) for T31. T35–T40 cover contracts and wireframes. The full Memories experience remains planned.
+See the [completed ledger](docs/roadmap/completed.md) for task evidence including T33–T53 and the [dropped ledger](docs/roadmap/dropped.md) for T31. T35–T40 cover contracts and wireframes. The full Memories experience remains planned.
 
 ## 📚 Technical Documentation
 
